@@ -1,11 +1,13 @@
 {
   "name": "backend",
+      "type":"module",
   "version": "1.0.0",
   "description": "fetching database data",
   "main": "fetcher.js",
   "scripts": {
     "test": "test.js",
     "start":"nodemon fetcher.js"
+
   },
   "author": "Guled",
   "license": "ISC",
