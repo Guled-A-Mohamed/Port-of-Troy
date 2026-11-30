@@ -4,7 +4,6 @@ import './ImageSlider.css';
 const ImageSlider = ({ images }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Move to the next slide (loops back to 0 at the end)
   const nextSlide = (e) => {
     if (e) e.preventDefault();
     setCurrentIndex((prevIndex) =>
@@ -12,7 +11,6 @@ const ImageSlider = ({ images }) => {
     );
   };
   
-  // Move to the previous slide (loops to the end from 0)
   const prevSlide = (e) => {
     if (e) e.preventDefault();
     setCurrentIndex((prevIndex) => 
@@ -20,17 +18,15 @@ const ImageSlider = ({ images }) => {
     );
   };
 
-  // Auto-advance every 3 seconds
   useEffect(() => {
-    // Don't start a timer if there are no images
     if (!images || images.length === 0) return;
 
     const timer = setInterval(() => {
-      nextSlide();
+      setCurrentIndex((prevIndex) =>
+        prevIndex === images.length - 1 ? 0 : prevIndex + 1
+      );
     }, 3000);
 
-    // Cleanup: clear the timer when the component unmounts OR when currentIndex changes
-    // (Resetting on currentIndex change ensures the 3s timer restarts if the user clicks manually)
     return () => clearInterval(timer);
   }, [currentIndex, images.length]);
 
@@ -38,13 +34,12 @@ const ImageSlider = ({ images }) => {
     return <p className="text-center my-4">No images to display</p>;
   }
 
-  return(
-<div className="container my-4">
-      {/* Main Slideshow Box */}
+  return (
+    <div className="container my-4">
       <div className="slideshow-container position-relative mx-auto rounded shadow overflow-hidden">
         
-        {/* Key forces React to re-trigger the CSS fade animation on slide change */}
-        <div key={currentIndex} className="mySlides fade-animation">
+        {/* Removed key={currentIndex} so React doesn't destroy the element on timer tick */}
+        <div className="mySlides fade-animation">
           <div className="numbertext">
             {currentIndex + 1} / {images.length}
           </div>
@@ -52,7 +47,7 @@ const ImageSlider = ({ images }) => {
           <img
             src={images[currentIndex].url}
             alt={images[currentIndex].caption || 'Slide'}
-            className="img-fluid w-100 slide-image"
+            className="w-100 slide-image"
           />
           
           <div className="caption-text">
@@ -60,8 +55,8 @@ const ImageSlider = ({ images }) => {
           </div>
         </div>
 
-        {/* Next & Previous Buttons */}
         <button 
+          type="button"
           className="prev" 
           onClick={prevSlide} 
           aria-label="Previous Slide"
@@ -69,6 +64,7 @@ const ImageSlider = ({ images }) => {
           &#10094;
         </button>
         <button 
+          type="button"
           className="next" 
           onClick={nextSlide} 
           aria-label="Next Slide"
@@ -77,7 +73,6 @@ const ImageSlider = ({ images }) => {
         </button>
       </div>
 
-      {/* Navigation Dots */}
       <div className="text-center mt-3">
         {images.map((_, index) => (
           <button
@@ -91,7 +86,6 @@ const ImageSlider = ({ images }) => {
       </div>
     </div>
   );
-
 };
 
 export default ImageSlider;

@@ -6,8 +6,8 @@ function SenderComponent() {
     useEffect(() => {
         const sendOnLoad = async () => {
             try {
-                const response = await fetch('handler.php', {
-                    method: 'POST',
+                const response = await fetch('http://localhost/Port-of-Troy/Backend/LanJson.php', {
+                    method: 'PUT',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
                     },
@@ -32,6 +32,8 @@ function SenderComponent() {
 
         sendOnLoad();
     }, []);
+
+    return null;
 }
 
 export default SenderComponent;

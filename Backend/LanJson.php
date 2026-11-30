@@ -2,7 +2,7 @@
 declare(strict_types=1);
 session_start();
 
-const Languages = ['nl', 'en', 'fy'];
+const LANGUAGES = ['nl', 'en', 'fy'];
 const BASE_DIR = __DIR__ . '/../lanJsons';
 
 // Build the file path ONLY from whitelisted values. Because lang must be in the list
