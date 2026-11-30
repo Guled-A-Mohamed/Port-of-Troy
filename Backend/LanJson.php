@@ -32,6 +32,7 @@ function requireAdmin(): void
         respond(401, ['error' => 'Not logged in']);
     }
 }
+
 function handleRead(string $path): never
 {
     if (!is_file($path)) {
