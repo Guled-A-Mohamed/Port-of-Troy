@@ -2,6 +2,17 @@
 declare(strict_types=1);
 session_start();
 
+// --- ALLOW CORS FROM REACT ---
+header("Access-Control-Allow-Origin: *"); // Or use "http://localhost:5173" if you know your Vite port
+header("Access-Control-Allow-Methods: GET, PUT, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
+
+// Handle browser preflight OPTIONS request
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit;
+}
+
 const LANGUAGES = ['nl', 'en', 'fy'];
 const BASE_DIR = __DIR__ . '/../lanJsons';
 
@@ -15,17 +26,21 @@ function resolvePath(string $lang, string $slug): ?string {
 }
 
 // One place that sends a JSON response, so every exit looks the same
-function respond(int $status, array $body): never
-{
+function respond(int $status, array $body): never {
     http_response_code($status);
     exit(json_encode($body, JSON_UNESCAPED_UNICODE));
 }
 
 // Only used by write handlers: stops the request unless it is a valid admin
-function requireAdmin(): void
-{
+function requireAdmin(): void {
     $isAdmin = !empty($_SESSION['is_admin']);
-    $hasSecondCondition = isset($_POST['secondCondition']) && $_POST['secondCondition'] === 'wasdwasd';
+
+    $requestData = $_POST;
+    if (empty($requestData) && $_SERVER['REQUEST_METHOD'] === 'PUT') {
+        parse_str(file_get_contents('php://input'), $requestData);
+    }
+    
+    $hasSecondCondition = isset($requestData['secondCondition']) && $requestData['secondCondition'] === 'wasdwasd';
 
     // If NOT (admin OR second condition), block the request
     if (!($isAdmin || $hasSecondCondition)) {
@@ -33,8 +48,7 @@ function requireAdmin(): void
     }
 }
 
-function handleRead(string $path): never
-{
+function handleRead(string $path): never {
     if (!is_file($path)) {
         respond(404, ['error' => 'Not found']);
     }
@@ -43,8 +57,7 @@ function handleRead(string $path): never
     exit;
 }
 
-function handleSave(string $path): never
-{
+function handleSave(string $path): never {
     requireAdmin();
 
     $data = json_decode(file_get_contents('php://input'), true);

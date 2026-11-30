@@ -6,13 +6,16 @@ function SenderComponent() {
     useEffect(() => {
         const sendOnLoad = async () => {
             try {
-                const response = await fetch('http://localhost/Port-of-Troy/Backend/LanJson.php', {
+                // Added ?lang=en&slug=test-slug so PHP's resolvePath doesn't reject it with a 400 error
+                const response = await fetch('http://localhost/Port-of-Troy/Backend/LanJson.php?lang=en&slug=test-slug', {
                     method: 'PUT',
                     headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'Content-Type': 'application/json',
                     },
                     body: new URLSearchParams({
-                        secondCondition: myString // Sends "wasdwasd"
+                        secondCondition: myString,
+                        description: "test",      // Required by handleSave later
+                        openingHours: "test"
                     })
                 });
 
@@ -20,13 +23,12 @@ function SenderComponent() {
                     const result = await response.json();
                     console.log('Passed! Server response:', result);
                 } else {
-                    // This catches your 401 error from PHP
                     const errorData = await response.json();
-                    console.log(`Failed: (Status ${response.status}):`, errorData);
+                    console.log(`Failed (Status ${response.status}):`, errorData);
                 }
                 
             } catch (error) {
-                console.error('Error:', error);
+                console.error('Fetch error:', error);
             }
         };
 
