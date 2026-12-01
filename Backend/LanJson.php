@@ -22,7 +22,7 @@ function resolvePath(string $lang, string $slug): ?string {
     if (!in_array($lang, LANGUAGES, true)) return null;
     if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug)) return null;
 
-     return BASE_DIR . '/' . strtoupper($lang) . '/restaurants/' . $slug . '.json';
+    return BASE_DIR . '/' . strtoupper($lang) . '/restaurants/' . $slug . '.json';
 }
 
 // One place that sends a JSON response, so every exit looks the same
