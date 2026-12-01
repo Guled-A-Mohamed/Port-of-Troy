@@ -46,16 +46,16 @@ function handleSave(string $path): never
 
     $data = json_decode(file_get_contents('php://input'), true);
     if (!is_array($data)
-        || !isset($data['description'], $data['openingHours'])
-        || !is_string($data['description'])
-        || !is_string($data['openingHours'])) {
+        || !isset($data['text_1'], $data['text_2'])
+        || !is_string($data['text_1'])
+        || !is_string($data['text_2'])) {
         respond(422, ['error' => 'Invalid content']);
     }
 
     // Copy only the fields we expect, so extra fields from the client are dropped
     $clean = [
-        'description'  => $data['description'],
-        'openingHours' => $data['openingHours'],
+        'text_1'  => $data['text_1'],
+        'text_2' => $data['text_2'],
     ];
 
     // Backup, then write to a temp file and rename (rename is atomic,

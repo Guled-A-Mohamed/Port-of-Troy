@@ -3,10 +3,23 @@ import restaurantData from './restaurantData';
 import RestaurantBlock from './restaurantBlock';
 import toSlug from '../routing/toSlug';
 import useLang from '../routing/useLang';
+import useRestaurantText from './useRestaurantText';
+import ImageSlider from '../imageSlider';
+
+function RestaurantText({ status, value }) {
+    return (
+        <div aria-live="polite">
+            {status === 'loading' && <p className="mb-0">Loading…</p>}
+            {status === 'missing' && <p className="mb-0">No information available yet.</p>}
+            {status === 'ready' && <p className="mb-0">{value}</p>}
+        </div>
+    );
+}
 
 function RestaurantPage({ onOpenModal }) {
     const { slug } = useParams();
     const lang = useLang();
+    const { status, text } = useRestaurantText(slug.toLowerCase());
 
     // The URL is not case sensitive for us: DeGoudenKiel and degoudenkiel find the same restaurant
     const restaurant = restaurantData.find((item) => toSlug(item.naam) === slug.toLowerCase());
@@ -22,6 +35,8 @@ function RestaurantPage({ onOpenModal }) {
 
     const { naam, locatie } = restaurant;
 
+    const slideData = [];
+
     return (
         <article className="restaurant-page container py-3">
             <h2>{naam}</h2>
@@ -33,22 +48,20 @@ function RestaurantPage({ onOpenModal }) {
                 4 blocks / 2 columns = a 2 x 2 table, block 4 ends up bottom right */}
             <div className="row row-cols-1 row-cols-lg-2 g-3">
                 <div className="col">
-                    <RestaurantBlock title="Address">
-                        <p className="mb-0">{locatie.straat} {locatie.huisnummer}</p>
-                        <p className="mb-0">{locatie.plaats}</p>
+                    <RestaurantBlock title="Photos">
+                        <ImageSlider images={slideData} />
                     </RestaurantBlock>
                 </div>
 
                 <div className="col">
-                    <RestaurantBlock title="Vacation park">
-                        <p className="mb-0">{locatie.park}</p>
-                        <p className="mb-0">Distance to park: {locatie.park_afstand}</p>
+                    <RestaurantBlock title="About">
+                        <RestaurantText status={status} value={text?.text_1} />
                     </RestaurantBlock>
                 </div>
 
                 <div className="col">
-                    <RestaurantBlock title="More information">
-                        <p className="mb-0">Content follows.</p>
+                   <RestaurantBlock title="Good to know">
+                        <RestaurantText status={status} value={text?.text_2} />
                     </RestaurantBlock>
                 </div>
 
