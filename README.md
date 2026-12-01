@@ -11,3 +11,6 @@ npm install
 npm run dev
 
 ### Backend
+
+## Check tommorrow
+schoolproject folder name mentions
