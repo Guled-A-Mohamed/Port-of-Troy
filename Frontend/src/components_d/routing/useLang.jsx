@@ -1,7 +1,7 @@
 import { useMatch } from 'react-router';
 
 // Add a language here and every route accepts it automatically
-export const SUPPORTED_LANGUAGES = ['nl', 'en'];
+export const SUPPORTED_LANGUAGES = ['nl', 'en', 'fy'];
 export const DEFAULT_LANGUAGE = 'nl';
 
 /**

@@ -7,8 +7,9 @@ const TEXT_URL = '/api/LanJson.php';
 
 // Asks PHP for one JSON file. Returns the parsed JSON, or null when the file does not exist.
 const loadText = async (lang, slug, signal) => {
+    const url = `${TEXT_URL}?lang=${lang}&slug=${slug}`;
     const response = await fetch(`${TEXT_URL}?lang=${lang}&slug=${slug}`, { signal });
-
+    
     const body = await response.clone().text();
     console.log('[loadText]', url, response.status, response.headers.get('content-type'), body.slice(0, 150));
 
