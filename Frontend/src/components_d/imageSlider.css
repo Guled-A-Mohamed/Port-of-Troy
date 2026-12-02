@@ -18,10 +18,10 @@
 
 /* Ensure images fill the container perfectly */
 .slide-image {
+  display: block;
   width: 100%;
-  height: auto;
-  object-fit: cover; /* Crops images uniformly to fit the box without distortion */
-  vertical-align: middle;
+  height: 100%;
+  object-fit: cover; /* Crops the image uniformly so there are never any black gaps */
 }
 
 /* Next & previous buttons */
