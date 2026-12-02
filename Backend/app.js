@@ -1,0 +1,27 @@
+//http://localhost:8081
+import database from './routes/db.js'
+import huizen from './routes/huizen.js'
+import users from './routes/user.js'
+import pages from './routes/pages.js'
+import auth from './routes/auth.js'
+import express from  'express'
+
+import cors from 'cors'
+
+
+//console.log(__dirname)
+const app = express()
+app.use(cors())
+app.use(express.urlencoded({ extended: false }))
+app.use(express.json())
+
+app.use(huizen)
+app.use(users)
+app.use(pages)
+app.use("/auth",auth)
+
+//app.use(pages)
+
+app.listen(8081,() =>{
+    console.log("listening")
+})

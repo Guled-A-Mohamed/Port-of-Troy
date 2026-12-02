@@ -1,0 +1,32 @@
+body{
+    background-color: bisque;
+}
+nav{
+       color: white;
+    background-color: rgb(77, 66, 231);
+
+   display: flex;
+   padding:30px 60px;
+   justify-content: space-between;
+}
+nav li a:hover{
+  background-color: rgb(39, 32, 141);
+   text-decoration: none;
+   
+}
+nav ul{
+display: flex;
+justify-content: space-around;
+align-items: center;
+}
+nav li{
+    list-style: none;
+}
+
+nav li a {
+   color: white;
+   text-decoration: none;
+   padding: 5px;
+   font-weight: bold;
+   padding: 5px 8px;
+}
