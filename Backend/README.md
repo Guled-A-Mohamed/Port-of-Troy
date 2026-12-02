@@ -15,7 +15,7 @@ cors
 dotenv
 nodemon
 
-# command om het sever te starten:
+## command om het sever te starten:
 npm start
 
 ## paste dit url om het server te bereiken
