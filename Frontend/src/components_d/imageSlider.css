@@ -107,3 +107,13 @@
 @media only screen and (max-width: 300px) {
   .prev, .next, .caption-text {font-size: 11px}
 }
+
+/* Ensure images align properly */
+.slide-image {
+  vertical-align: middle;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
