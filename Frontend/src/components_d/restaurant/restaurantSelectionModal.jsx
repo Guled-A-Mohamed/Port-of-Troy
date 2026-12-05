@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import RestaurantResult from './restaurantSelectionResult';
 import restaurantData from './restaurantData';
+import useUiText from '../routing/useUiText';
 import './restaurant.css';
 
 // Static data, so these are calculated once at module level, not on every render.
@@ -16,6 +17,7 @@ const defaultFilters = { park: '', radius: Infinity };
 const getDistanceKm = (text) => parseFloat(text.replace(',', '.'));
 
 function RestaurantSelection({ onSelect }) {
+    const t = useUiText('restaurantSelection');
     // Only the APPLIED filters are state. The text a user is still typing stays in the form itself.
     const [filters, setFilters] = useState(defaultFilters);
 
@@ -55,7 +57,7 @@ function RestaurantSelection({ onSelect }) {
                         name="park"
                         list="park-options"
                         autoComplete="off"
-                        placeholder="e.g. Kap Arkona"
+                        placeholder={t('parkPlaceholder')}
                     />
                     <datalist id="park-options">
                         {parks.map((park) => (
@@ -67,27 +69,27 @@ function RestaurantSelection({ onSelect }) {
                 <div className="search-field">
                     <label htmlFor="searchRadius">Distance to park</label>
                     <select id="searchRadius" name="radius" defaultValue="">
-                        <option value="">Any distance</option>
-                        <option value="0">On park</option>
-                        <option value="10">Within 10 km</option>
-                        <option value="25">Within 25 km</option>
+                        <option value="">{t('anyDistance')}</option>
+                        <option value="0">{t('onPark')}</option>
+                        <option value="10">{t('withinKm', { km: 10 })}</option>
+                        <option value="25">{t('withinKm', { km: 25 })}</option>
                     </select>
                 </div>
 
                 <div className="search-actions">
-                    <button type="submit" className="btn-primary">Search</button>
-                    <button type="reset" className="btn-secondary">Reset</button>
+                    <button type="submit" className="btn-primary">{t('search')}</button>
+                    <button type="reset" className="btn-secondary">{t('reset')}</button>
                 </div>
             </form>
 
             {/* aria-live: screen readers announce the new count after every search */}
             <p className="restaurant-count" aria-live="polite">
-                {results.length} {results.length === 1 ? 'restaurant' : 'restaurants'} found
+                {t(results.length === 1 ? 'foundOne' : 'found', { count: results.length })}
             </p>
 
             <div className="restaurant-results">
                 {results.map((restaurant) => (
-                    <RestaurantResult key={restaurant.id} restaurant={restaurant} onSelect={onSelect} />
+                    <RestaurantResult key={restaurant.id} restaurant={restaurant} onSelect={onSelect} distanceLabel={t('distanceToPark')} />
                 ))}
             </div>
         </section>

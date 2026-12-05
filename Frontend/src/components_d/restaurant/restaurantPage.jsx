@@ -3,14 +3,15 @@ import restaurantData from './restaurantData';
 import RestaurantBlock from './restaurantBlock';
 import toSlug from '../routing/toSlug';
 import useLang from '../routing/useLang';
+import useUiText from '../routing/useUiText';
 import useRestaurantText from './useRestaurantText';
 import ImageSlider from '../imageSlider';
 
-function RestaurantText({ status, value }) {
+function RestaurantText({ status, value, loadingText, missingText }) {
     return (
         <div aria-live="polite">
-            {status === 'loading' && <p className="mb-0">Loading…</p>}
-            {status === 'missing' && <p className="mb-0">No information available yet.</p>}
+            {status === 'loading' && <p className="mb-0">{loadingText}</p>}
+            {status === 'missing' && <p className="mb-0">{missingText}</p>}
             {status === 'ready' && <p className="mb-0">{value}</p>}
         </div>
     );
@@ -20,6 +21,9 @@ function RestaurantPage({ onOpenModal }) {
     const { slug } = useParams();
     const lang = useLang();
     const { status, text } = useRestaurantText(slug.toLowerCase());
+
+    const t = useUiText('restaurantPage');
+    const tCommon = useUiText('common')
 
     // The URL is not case sensitive for us: DeGoudenKiel and degoudenkiel find the same restaurant
     const restaurant = restaurantData.find((item) => toSlug(item.naam) === slug.toLowerCase());
@@ -56,25 +60,25 @@ function RestaurantPage({ onOpenModal }) {
 
             <div className="row row-cols-1 row-cols-lg-2 g-3">
                 <div className="col">
-                    <RestaurantBlock title="Photos">
+                    <RestaurantBlock title={t('photos')}>
                         <ImageSlider images={slideData} />
                     </RestaurantBlock>
                 </div>
 
                 <div className="col">
-                    <RestaurantBlock title="About">
-                        <RestaurantText status={status} value={text?.text_1} />
+                    <RestaurantBlock title={t('about')}>
+                        <RestaurantText status={status} value={text?.text_1} loadingText={tCommon('loading')} missingText={t('missing')}/>
                     </RestaurantBlock>
                 </div>
 
                 <div className="col">
-                   <RestaurantBlock title="Good to know">
-                        <RestaurantText status={status} value={text?.text_2} />
+                   <RestaurantBlock title={t('goodToKnow')}>
+                        <RestaurantText status={status} value={text?.text_2} loadingText={tCommon('loading')} missingText={t('missing')}/>
                     </RestaurantBlock>
                 </div>
 
                 <div className="col">
-                    <RestaurantBlock title="Menu & reservations">
+                    <RestaurantBlock title={t('menuAndReservations')}>
                         {/* Stacked on mobile, side by side from the sm breakpoint (576px) */}
                         <div className="d-flex flex-column flex-sm-row gap-2">
                             <button
@@ -83,7 +87,7 @@ function RestaurantPage({ onOpenModal }) {
                                 aria-haspopup="dialog"
                                 onClick={() => onOpenModal('menu')}
                             >
-                                Menu / order
+                                {t('menuButton')}
                             </button>
 
                             <button
@@ -92,7 +96,7 @@ function RestaurantPage({ onOpenModal }) {
                                 aria-haspopup="dialog"
                                 onClick={() => onOpenModal('reservation')}
                             >
-                                Reserve a table
+                                {t('reserveButton')}
                             </button>
                         </div>
                     </RestaurantBlock>
