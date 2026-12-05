@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <nav>
+
+        <h4>node mysql</h4>
+        <ul>
+            <li><a href="/">home</a></li>
+            <li><a href="/login">login</a></li>
+            <li><a href="/register">register</a></li>
+        </ul>
+    </nav>
+    <div class="container mt-4">
+        <h1>rendered HomePage</h1>
+
+        <div class="card">
+            <h5 class="card-header">register form</h5>
+
+            <div class="card-body">
+                <form action="/auth/register" method="post">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Voornaam</label>
+                        <input type="text" class="form-control" id="voornaam" name="voornaam" placeholder="John">
+                    </div>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Achternaam</label>
+                        <input type="text" class="form-control" id="achternaam" name="achternaam" placeholder="Doe">
+                    </div>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Straat</label>
+                        <input type="text" class="form-control" id="Straat" name="straat" placeholder="straatnaam">
+                    </div>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Huisnummer</label>
+                        <input type="text" class="form-control" id="huisnummer" name="huisnummer" placeholder="00">
+                    </div>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Stad</label>
+                        <input type="text" class="form-control" id="stad" name="stad" placeholder="Amsterdam">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="telefoonnummer" class="form-label">Telefoonnummer</label>
+                        <input type="tel" class="form-control" id="telefoonnummer" name="telefoonnummer"
+                            placeholder="0612345678">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Wachtwoord</label>
+                        <input type="password" class="form-control" id="password" name="password"
+                            placeholder="*********">
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Wachtwoord bevestigen</label>
+                        <input type="password" class="form-control" id="passwordConfirm" name="passwordConfirm"
+                            placeholder="*********">
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary mb-3" id="submit" name="submit">Confirm</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+
+    </div>
+    </div>
+
+
+
+
+    </div>
+
+    {{#if message}}
+    <h4 class='alert alert-danger mt-4'>{{message}}<h4>
+            {{/if}}
+
+            </div>
+
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+                crossorigin="anonymous"></script>
+
+</body>
+
+</html>

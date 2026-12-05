@@ -15,7 +15,7 @@ router.get('/',(req,res) =>{
 })
 
 router.get('/register',(req,res) =>{
-    return   res.sendFile(path.join(publicDirectory, 'register.html'))
+    return res.render("register")
 })
 
 

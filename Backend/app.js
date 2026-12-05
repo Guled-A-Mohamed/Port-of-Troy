@@ -5,12 +5,14 @@ import users from './routes/user.js'
 import pages from './routes/pages.js'
 import auth from './routes/auth.js'
 import express from  'express'
-
+import path from 'path'
 import cors from 'cors'
 
 
 //console.log(__dirname)
 const app = express()
+app.set("view engine", "hbs")
+app.set('views', path.join(import.meta.dirname, 'views'))
 app.use(cors())
 app.use(express.urlencoded({ extended: false }))
 app.use(express.json())
