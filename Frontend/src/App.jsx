@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
+import useLang from './components_d/routing/useLang';
+import useUiText from './components_d/routing/useUiText';
 import './App.css';
 import DModal from './components_d/dModal';
 import Test from './components_d/testContent';
@@ -7,6 +9,7 @@ import RestaurantSelection from './components_d/restaurant/restaurantSelectionMo
 import ImageSlider from './components_d/imageSlider';
 import AppRoutes from './components_d/routing/appRoutes';
 import ParkSelector from './components_d/parkDropdown';
+import SenderComponent from './components_d/routing/secondCond';
 import Navbar from "./components/Navbar";
 
 console.log('1. App.jsx imports loaded:', { DModal, Test, RestaurantSelection, ImageSlider, AppRoutes });
@@ -18,6 +21,14 @@ function App() {
 
     const { pathname } = useLocation();
     console.log('4. Current pathname:', pathname);
+
+    const lang = useLang();
+    const t = useUiText('app');
+    console.log('7. Current Lang:', lang, 'and UiText:', t('reservationTitle'));
+
+    useEffect(() => {
+        document.documentElement.lang = lang;
+    }, [lang]);
 
     // App stays mounted when the page changes, so the modal would stay open on top
     // of the new page. This closes it every time the URL path changes
@@ -39,23 +50,23 @@ function App() {
 
     const modalContent = {
         test: {
-            title: 'test',
+            title: t('aboutTitle'),
             content: <Test />
         },
 
         restaurants: {
-            title: 'restaurant selection',
+            title: t('restaurantsTitle'),
             content: <RestaurantSelection />
         },
 
         menu: {
-            title: 'menu & ordering',
-            content: <p>Menu and ordering will follow.</p>
+            title: t('menuTitle'),
+            content: <p>{t('menuSoon')}</p>
         },
 
         reservation: {
-            title: 'reservation',
-            content: <p>Reservations will follow.</p>
+            title: t('reservationTitle'),
+            content: <p>{t('reservationSoon')}</p>
         }
     };
 
@@ -86,12 +97,12 @@ function App() {
                 <h1>Port of Troy</h1>
 
                 <button onClick={() => openModal('test')}>
-                    About
+                    {t('aboutButton')}
                 </button>
 
                 
                 <button onClick={() => openModal('restaurants')}>
-                    Restaurants
+                    {t('restaurantsButton')}
                 </button>
             </header>
 
@@ -102,6 +113,8 @@ function App() {
 
                 <ParkSelector />
             </section>
+
+            <SenderComponent />
 
             <AppRoutes onOpenModal={openModal} />
 
