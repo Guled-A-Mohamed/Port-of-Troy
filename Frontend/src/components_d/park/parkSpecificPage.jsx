@@ -6,7 +6,7 @@ import ImageSlider from '../imageSlider';
 import useLang from '../routing/useLang';
 import useUiText from '../routing/useUiText';
 import useContentText from '../routing/useContentText';
-import { getParkSlug } from './parkUtils';
+import toSlug from '../routing/toSlug';  
 
 // Placeholder photos. Defined outside the component, so the array is created once
 // and not on every render. Later this can come from the park data.
@@ -26,7 +26,7 @@ function ParkSpecificPage() {
     const t = useUiText('parkPage');
     const tCommon = useUiText('common');
 
-    const park = parkData.find((item) => getParkSlug(item.naam) === normalizedSlug);
+    const park = parkData.find((item) => toSlug(item.naam) === normalizedSlug);
 
     if (!park) {
         return (

@@ -10,11 +10,14 @@ function respond(int $status, array $body): never {
     exit(json_encode($body, JSON_UNESCAPED_UNICODE));
 }
 
+const TYPES = ['restaurant' => 'Restaurant', 'park' => 'Park'];
+
 function resolvePath(string $lang, string $slug): ?string {
+    if (!isset(TYPES[$type])) return null;
     if (!in_array($lang, LANGUAGES, true)) return null;
     if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug)) return null;
 
-    return BASE_DIR . '/' . strtoupper($lang) . '/Restaurant/' . $slug . '.json';
+    return BASE_DIR . '/' . strtoupper($lang) . '/' . TYPES[$type] . '/' . $slug . '.json';
 }
 
 function adminCheck() {
@@ -74,9 +77,9 @@ function handleSave(string $path): never
 
 header('Content-Type: application/json; charset=utf-8');
 
-$path = resolvePath($_GET['lang'] ?? '', $_GET['slug'] ?? '');
+$path = resolvePath($_GET['type'] ?? '' ,$_GET['lang'] ?? '', $_GET['slug'] ?? '');
 if ($path === null) {
-    respond(400, ['error' => 'Invalid language or slug']);
+    respond(400, ['error' => 'Invalid type, language or slug']);
 }
 
 match ($_SERVER['REQUEST_METHOD']) {
