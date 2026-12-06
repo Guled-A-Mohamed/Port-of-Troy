@@ -6,16 +6,8 @@ import useLang from '../routing/useLang';
 import useUiText from '../routing/useUiText';
 import useRestaurantText from './useRestaurantText';
 import ImageSlider from '../imageSlider';
+import ContentText from '../contentText';
 
-function RestaurantText({ status, value, loadingText, missingText }) {
-    return (
-        <div aria-live="polite">
-            {status === 'loading' && <p className="mb-0">{loadingText}</p>}
-            {status === 'missing' && <p className="mb-0">{missingText}</p>}
-            {status === 'ready' && <p className="mb-0">{value}</p>}
-        </div>
-    );
-}
 
 function RestaurantPage({ onOpenModal }) {
     const { slug } = useParams();
@@ -67,13 +59,13 @@ function RestaurantPage({ onOpenModal }) {
 
                 <div className="col">
                     <RestaurantBlock title={t('about')}>
-                        <RestaurantText status={status} value={text?.text_1} loadingText={tCommon('loading')} missingText={t('missing')}/>
+                        <ContentText status={status} value={text?.text_1} loadingText={tCommon('loading')} missingText={t('missing')}/>
                     </RestaurantBlock>
                 </div>
 
                 <div className="col">
                    <RestaurantBlock title={t('goodToKnow')}>
-                        <RestaurantText status={status} value={text?.text_2} loadingText={tCommon('loading')} missingText={t('missing')}/>
+                        <ContentText status={status} value={text?.text_2} loadingText={tCommon('loading')} missingText={t('missing')}/>
                     </RestaurantBlock>
                 </div>
 

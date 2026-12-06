@@ -1,5 +1,6 @@
 import { Link, Navigate, Outlet, Route, Routes, useParams } from 'react-router';
 import RestaurantPage from '../restaurant/restaurantPage';
+import ParkSpecificPage from '../park/parkSpecificPage';
 import useLang, { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from './useLang';
 
 function NotFound() {
@@ -40,6 +41,10 @@ function AppRoutes({ onOpenModal }) {
                 <Route
                     path="restaurant/:slug"
                     element={<RestaurantPage onOpenModal={onOpenModal} />}
+                />
+                <Route
+                    path="park/:slug"
+                    element={<ParkSpecificPage />}
                 />
                 <Route path="*" element={<NotFound />} />
             </Route>
