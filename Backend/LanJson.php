@@ -12,7 +12,7 @@ function respond(int $status, array $body): never {
 
 const TYPES = ['restaurant' => 'Restaurant', 'park' => 'Park'];
 
-function resolvePath(string $lang, string $slug): ?string {
+function resolvePath(string $type, string $lang, string $slug): ?string {
     if (!isset(TYPES[$type])) return null;
     if (!in_array($lang, LANGUAGES, true)) return null;
     if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug)) return null;
