@@ -11,7 +11,8 @@
         "menuTitle": "Menu & bestellen",
         "reservationTitle": "Reserveren",
         "menuSoon": "Menu en bestellen volgen binnenkort.",
-        "reservationSoon": "Reserveren volgt binnenkort."
+        "reservationSoon": "Reserveren volgt binnenkort.",
+        "parksButton": "Parken"
     },
     "routes": {
         "pageNotFound": "Pagina niet gevonden"

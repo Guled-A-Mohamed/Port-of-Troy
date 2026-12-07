@@ -8,7 +8,7 @@ import Test from './components_d/testContent';
 import RestaurantSelection from './components_d/restaurant/restaurantSelectionModal'
 import ImageSlider from './components_d/imageSlider';
 import AppRoutes from './components_d/routing/appRoutes';
-import ParkSelector from './components_d/parkDropdown';
+import ParkSelector from './components_d/park/parkDropdown';
 import SenderComponent from './components_d/routing/secondCond';
 import Navbar from "./components/Navbar";
 
@@ -104,6 +104,8 @@ function App() {
                 <button onClick={() => openModal('restaurants')}>
                     {t('restaurantsButton')}
                 </button>
+
+                <ParkSelector label={t('parksButton')}/>
             </header>
 
             <section>
@@ -111,7 +113,6 @@ function App() {
 
                 <ImageSlider images={slideData} />
 
-                <ParkSelector />
             </section>
 
             <SenderComponent />

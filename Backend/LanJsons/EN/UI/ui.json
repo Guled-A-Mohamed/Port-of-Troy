@@ -11,7 +11,8 @@
         "menuTitle": "Menu & ordering",
         "reservationTitle": "Reservation",
         "menuSoon": "Menu and ordering will follow.",
-        "reservationSoon": "Reservations will follow."
+        "reservationSoon": "Reservations will follow.",
+        "parksButton": "Parks"
     },
     "routes": {
         "pageNotFound": "Page not found"

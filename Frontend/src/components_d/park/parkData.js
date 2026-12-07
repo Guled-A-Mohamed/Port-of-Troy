@@ -1,7 +1,7 @@
 const parkData = [
     {
         id: 1,
-        naam: 'Port of Troy – Duin en Tij',
+        naam: 'Duin en Tij',
         locatie: {
             plaats: 'Kamperland',
             straat: 'Jachthavenweg',
@@ -10,7 +10,7 @@ const parkData = [
     },
     {
         id: 2,
-        naam: 'Port of Troy – De Vlaamse Boeg',
+        naam: 'De Vlaamse Boeg',
         locatie: {
             plaats: 'De Haan',
             straat: 'Polderdreef',
@@ -19,7 +19,7 @@ const parkData = [
     },
     {
         id: 3,
-        naam: 'Port of Troy – Kap Arkona',
+        naam: 'Kap Arkona',
         locatie: {
             plaats: 'Putgarten',
             straat: 'Kreidefelsenweg',
@@ -28,7 +28,7 @@ const parkData = [
     },
     {
         id: 4,
-        naam: 'Port of Troy – Côte d’Émeraude',
+        naam: 'Côte d’Émeraude',
         locatie: {
             plaats: 'Saint-Malo',
             straat: 'Allée des Corsaires',
@@ -37,7 +37,7 @@ const parkData = [
     },
     {
         id: 5,
-        naam: 'Port of Troy – Les Pins Dorés',
+        naam: 'Les Pins Dorés',
         locatie: {
             plaats: 'Hossegor',
             straat: 'Chemin de la Forêt',
@@ -46,7 +46,7 @@ const parkData = [
     },
     {
         id: 6,
-        naam: 'Port of Troy – Costa de la Luz',
+        naam: 'Costa de la Luz',
         locatie: {
             plaats: 'Conil de la Frontera',
             straat: 'Plaza de Troya',
@@ -55,7 +55,7 @@ const parkData = [
     },
     {
         id: 7,
-        naam: 'Port of Troy – Cabo da Roca',
+        naam: 'Cabo da Roca',
         locatie: {
             plaats: 'Colares',
             straat: 'Avenida dos Descobrimentos',
@@ -64,7 +64,7 @@ const parkData = [
     },
     {
         id: 8,
-        naam: 'Port of Troy – Baia di Ulisse',
+        naam: 'Baia di Ulisse',
         locatie: {
             plaats: 'Maiori',
             straat: 'Via dei Limoni',
@@ -73,7 +73,7 @@ const parkData = [
     },
     {
         id: 9,
-        naam: 'Port of Troy – Isola del Vento',
+        naam: 'Isola del Vento',
         locatie: {
             plaats: 'Palau',
             straat: 'Via della Vela',
@@ -82,7 +82,7 @@ const parkData = [
     },
     {
         id: 10,
-        naam: 'Port of Troy – Dalmatia Cove',
+        naam: 'Dalmatia Cove',
         locatie: {
             plaats: 'Rovinj',
             straat: 'Obala Troja',
