@@ -52,7 +52,7 @@ function ParkSpecificPage() {
                     <RestaurantBlock title={t('about')}>
                         <ContentText
                             status={status}
-                            value={text?.text_1}
+                            value={text?.text}
                             loadingText={tCommon('loading')}
                             missingText={tCommon('missing')}
                         />

@@ -73,18 +73,7 @@ function App() {
 
 
     const slideData = [
-        {
-        url: 'https://www.w3schools.com/howto/img_nature_wide.jpg',
-        caption: 'Caption One'
-        },
-        {
-        url: 'https://www.w3schools.com/howto/img_snow_wide.jpg',
-        caption: 'Caption Two'
-        },
-        {
-        url: 'https://www.w3schools.com/howto/img_mountains_wide.jpg',
-        caption: 'Caption Three'
-        }
+
     ];
 
     const currentModal = modalContent[activeModal];
@@ -108,12 +97,6 @@ function App() {
                 <ParkSelector label={t('parksButton')}/>
             </header>
 
-            <section>
-                <p>Hi. Welkom op de default page van Port of Troy.</p>
-
-                <ImageSlider images={slideData} />
-
-            </section>
 
             <SenderComponent />
 
@@ -126,6 +109,10 @@ function App() {
             >
                 {currentModal?.content}
             </DModal>
+
+            <footer>
+                <p>hihiiiiiiiiiiiiiiiiiihiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</p>
+            </footer>
         </main>
     );
 }

@@ -4,7 +4,7 @@ import RestaurantBlock from './restaurantBlock';
 import toSlug from '../routing/toSlug';
 import useLang from '../routing/useLang';
 import useUiText from '../routing/useUiText';
-import useRestaurantText from './useRestaurantText';
+import useContentText from '../routing/useContentText';
 import ImageSlider from '../imageSlider';
 import ContentText from '../contentText';
 
@@ -12,7 +12,7 @@ import ContentText from '../contentText';
 function RestaurantPage({ onOpenModal }) {
     const { slug } = useParams();
     const lang = useLang();
-    const { status, text } = useRestaurantText(slug.toLowerCase());
+    const { status, text } = useContentText('restaurant', slug.toLowerCase());
 
     const t = useUiText('restaurantPage');
     const tCommon = useUiText('common')

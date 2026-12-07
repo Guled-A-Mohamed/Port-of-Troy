@@ -63,8 +63,7 @@ npm run dev
     │       │   │   ├── restaurantPage.jsx
     │       │   │   ├── restaurantReservationModal.jsx
     │       │   │   ├── restaurantSelectionModal.jsx
-    │       │   │   ├── restaurantSelectionResult.jsx
-    │       │   │   └── useRestaurantText.jsx
+    │       │   │   └── restaurantSelectionResult.jsx
     │       │   ├── park/
     │       │   │   ├── parkData.js
     │       │   │   ├── parkDropdown.css
