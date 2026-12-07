@@ -7,6 +7,7 @@ import useLang from '../routing/useLang';
 import useUiText from '../routing/useUiText';
 import useContentText from '../routing/useContentText';
 import toSlug from '../routing/toSlug';  
+import Accommodations from '../accomodaties/accomodaties';
 
 // Placeholder photos. Defined outside the component, so the array is created once
 // and not on every render. Later this can come from the park data.
@@ -66,8 +67,8 @@ function ParkSpecificPage() {
                 </div>
 
                 <div className="col-12">
-                    <RestaurantBlock title={t('more')}>
-                        <p className="mb-0">{t('moreSoon')}</p>
+                    <RestaurantBlock title={t('accommodations')}>
+                        <Accommodations plaats={locatie.plaats} />
                     </RestaurantBlock>
                 </div>
             </div>

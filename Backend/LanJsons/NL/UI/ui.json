@@ -39,5 +39,13 @@
         "found": "{count} restaurants gevonden",
         "foundOne": "{count} restaurant gevonden",
         "distanceToPark": "Afstand tot het park:"
+    },
+    "parkPage": { "accommodations": "Accommodaties" },
+    "accommodations": {
+        "listLabel": "Accommodaties op dit park",
+        "previous": "Vorige accommodaties",
+        "next": "Volgende accommodaties",
+        "priceFrom": "Vanaf {price}",
+        "none": "Geen accommodaties gevonden."
     }
 }

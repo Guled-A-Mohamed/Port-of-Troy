@@ -12,11 +12,31 @@ const huisData = [
     {
         id: 2,
         naam: 'Waterzicht Lodge',
-        prijs: 229,
+        prijs: 228,
         locatie: {
             plaats: 'Kamperland',
             straat: 'Meerlaan',
             huisnummer: '8',
+        },
+    },
+        {
+        id: 21,
+        naam: 'Waterzicht Lodge',
+        prijs: 221,
+        locatie: {
+            plaats: 'Kamperland',
+            straat: 'Meerlaan',
+            huisnummer: '17',
+        },
+    },
+        {
+        id: 22,
+        naam: 'Waterzicht Lodge',
+        prijs: 224,
+        locatie: {
+            plaats: 'Kamperland',
+            straat: 'Meerlaan',
+            huisnummer: '99',
         },
     },
 
