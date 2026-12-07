@@ -7,6 +7,8 @@ import auth from './routes/auth.js'
 import express from  'express'
 import path from 'path'
 import cors from 'cors'
+import cookieParser from 'cookie-parser'
+
 
 
 //console.log(__dirname)
@@ -16,6 +18,7 @@ app.set('views', path.join(import.meta.dirname, 'views'))
 app.use(cors())
 app.use(express.urlencoded({ extended: false }))
 app.use(express.json())
+app.use(cookieParser())
 
 app.use(huizen)
 app.use(users)
