@@ -4,14 +4,17 @@ import Home from "../../components/Home";
 import useLang, { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from "./useLang";
 
 function NotFound() {
-  const lang = useLang();
+    const lang = useLang();
+    const t = useUiText('routes');
+    const tCommon = useUiText('common');
 
-  return (
-    <section className="container py-3">
-      <h2>Page not found</h2>
-      <Link to={`/${lang}`}>Back to the home page</Link>
-    </section>
-  );
+    return (
+        
+        <section className="container py-3">
+            <h2>{t('pageNotFound')}</h2>
+            <Link to={`/${lang}`}>{tCommon('backHome')}</Link>
+        </section>
+    );
 }
 
 function LanguageLayout() {

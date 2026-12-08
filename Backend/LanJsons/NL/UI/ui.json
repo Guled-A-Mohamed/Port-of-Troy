@@ -1,0 +1,42 @@
+{
+    "common": {
+        "backHome": "Terug naar de homepage",
+        "loading": "Laden…"
+    },
+    "app": {
+        "aboutButton": "Over ons",
+        "restaurantsButton": "Restaurants",
+        "aboutTitle": "Over ons",
+        "restaurantsTitle": "Selecteer een restaurant",
+        "menuTitle": "Menu & bestellen",
+        "reservationTitle": "Reserveren",
+        "menuSoon": "Menu en bestellen volgen binnenkort.",
+        "reservationSoon": "Reserveren volgt binnenkort."
+    },
+    "routes": {
+        "pageNotFound": "Pagina niet gevonden"
+    },
+    "restaurantPage": {
+        "notFound": "Restaurant niet gevonden",
+        "photos": "Foto's",
+        "about": "Over ons",
+        "goodToKnow": "Goed om te weten",
+        "menuAndReservations": "Menu & reserveren",
+        "menuButton": "Menu / bestellen",
+        "reserveButton": "Tafel reserveren",
+        "missing": "Nog geen informatie beschikbaar."
+    },
+    "restaurantSelection": {
+        "parkLabel": "Vakantiepark",
+        "parkPlaceholder": "bijv. Kap Arkona",
+        "distanceLabel": "Afstand tot het park",
+        "anyDistance": "Elke afstand",
+        "onPark": "Op het park",
+        "withinKm": "Binnen {km} km",
+        "search": "Zoeken",
+        "reset": "Wissen",
+        "found": "{count} restaurants gevonden",
+        "foundOne": "{count} restaurant gevonden",
+        "distanceToPark": "Afstand tot het park:"
+    }
+}
