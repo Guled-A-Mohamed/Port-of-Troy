@@ -2,6 +2,8 @@ import { Link, Navigate, Outlet, Route, Routes, useParams } from 'react-router';
 import RestaurantPage from '../restaurant/restaurantPage';
 import ParkSpecificPage from '../park/parkSpecificPage';
 import useLang, { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from './useLang';
+import useUiText from './useUiText';
+
 
 function NotFound() {
     const lang = useLang();
