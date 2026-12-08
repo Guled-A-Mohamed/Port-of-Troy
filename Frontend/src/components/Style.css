@@ -1,5 +1,5 @@
 .my-navbar {
-  background-color: #666666;
+  background-color: var(--m3);
   display: flex;
   align-items: center;
   gap: 15px;
