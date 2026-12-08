@@ -1,0 +1,42 @@
+{
+    "common": {
+        "backHome": "Back to the home page",
+        "loading": "Loading…"
+    },
+    "app": {
+        "aboutButton": "About",
+        "restaurantsButton": "Restaurants",
+        "aboutTitle": "About",
+        "restaurantsTitle": "Select a restaurant",
+        "menuTitle": "Menu & ordering",
+        "reservationTitle": "Reservation",
+        "menuSoon": "Menu and ordering will follow.",
+        "reservationSoon": "Reservations will follow."
+    },
+    "routes": {
+        "pageNotFound": "Page not found"
+    },
+    "restaurantPage": {
+        "notFound": "Restaurant not found",
+        "photos": "Photos",
+        "about": "About",
+        "goodToKnow": "Good to know",
+        "menuAndReservations": "Menu & reservations",
+        "menuButton": "Menu / order",
+        "reserveButton": "Reserve a table",
+        "missing": "No information available yet."
+    },
+    "restaurantSelection": {
+        "parkLabel": "Vacation park",
+        "parkPlaceholder": "e.g. Kap Arkona",
+        "distanceLabel": "Distance to park",
+        "anyDistance": "Any distance",
+        "onPark": "On park",
+        "withinKm": "Within {km} km",
+        "search": "Search",
+        "reset": "Reset",
+        "found": "{count} restaurants found",
+        "foundOne": "{count} restaurant found",
+        "distanceToPark": "Distance to park:"
+    }
+}
