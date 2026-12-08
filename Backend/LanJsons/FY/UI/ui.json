@@ -1,0 +1,42 @@
+{
+    "common": {
+        "backHome": "Werom nei de startside",
+        "loading": "Lade…"
+    },
+    "app": {
+        "aboutButton": "Oer ús",
+        "restaurantsButton": "Restaurants",
+        "aboutTitle": "Oer ús",
+        "restaurantsTitle": "Kies in restaurant",
+        "menuTitle": "Menu & bestelle",
+        "reservationTitle": "Reservearje",
+        "menuSoon": "Menu en bestelle folgje.",
+        "reservationSoon": "Reservearje folget."
+    },
+    "routes": {
+        "pageNotFound": "Side net fûn"
+    },
+    "restaurantPage": {
+        "notFound": "Restaurant net fûn",
+        "photos": "Foto's",
+        "about": "Oer ús",
+        "goodToKnow": "Goed om te witten",
+        "menuAndReservations": "Menu & reservearje",
+        "menuButton": "Menu / bestelle",
+        "reserveButton": "Tafel reservearje",
+        "missing": "Noch gjin ynformaasje beskikber."
+    },
+    "restaurantSelection": {
+        "parkLabel": "Fakânsjepark",
+        "parkPlaceholder": "bygelyks Kap Arkona",
+        "distanceLabel": "Ôfstân ta it park",
+        "anyDistance": "Elke ôfstân",
+        "onPark": "Op it park",
+        "withinKm": "Binnen {km} km",
+        "search": "Sykje",
+        "reset": "Wiskje",
+        "found": "{count} restaurants fûn",
+        "foundOne": "{count} restaurant fûn",
+        "distanceToPark": "Ôfstân ta it park:"
+    }
+}

@@ -21,14 +21,25 @@ function useLanText(section, fileName) {
     useEffect(() => {
         let cancelled = false;
 
+        const wanted = toPath(lang, section, fileName);
+        const fallback = toPath(DEFAULT_LANGUAGE, section, fileName);
+
+        // console.log('[useLanText] wanted', wanted, '| found:', Boolean(files[wanted]));
+        if (!files[wanted]) {
+            // console.log('[useLanText] glob contains:', Object.keys(files));
+        }
         // Missing file in this language: try the default language, then give up (data = null)
-        const load = files[toPath(lang, section, fileName)]
-            ?? files[toPath(DEFAULT_LANGUAGE, section, fileName)];
+        const load = files[wanted] ?? files[fallback];
         const request = load ? load() : Promise.resolve(null);
 
-        request.then((data) => {
-            if (!cancelled) setResult({ key, data });
-        });
+        request
+            .then((data) => {
+                // console.log('[useLanText] loaded:', key, data);
+                if (!cancelled) setResult({ key, data });
+            })
+            .catch((error) => {
+                // console.log('[useLanText] load failed:', key, error);
+            })
 
         // Ignore the answer if the language or page changed while loading
         return () => { cancelled = true; };

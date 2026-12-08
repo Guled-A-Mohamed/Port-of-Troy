@@ -3,7 +3,7 @@ import toSlug from '../routing/toSlug';
 import useLang from '../routing/useLang';
 
 
-function RestaurantResult({ restaurant }) {
+function RestaurantResult({ restaurant, distanceLabel }) {
     const { naam, locatie } = restaurant; // destructuring: shorter than restaurant.locatie.x everywhere
 
     const lang = useLang(); // keeps the current language in the URL: /nl/... or /en/...
@@ -23,7 +23,7 @@ function RestaurantResult({ restaurant }) {
 
             {/* Showing what you filter on makes the results easy to verify */}
             <p className="restaurant-meta">{locatie.park}</p>
-            <p className="restaurant-meta">Distance to park: {locatie.park_afstand}</p>
+            <p className="restaurant-meta">{distanceLabel} {locatie.park_afstand}</p>
         </article>
     );
 }
