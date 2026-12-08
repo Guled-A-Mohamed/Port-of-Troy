@@ -2,10 +2,6 @@ import { Link, Navigate, Outlet, Route, Routes, useParams } from 'react-router';
 import RestaurantPage from '../restaurant/restaurantPage';
 import ParkSpecificPage from '../park/parkSpecificPage';
 import useLang, { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from './useLang';
-import { Link, Navigate, Outlet, Route, Routes, useParams } from "react-router";
-import RestaurantPage from "../restaurant/restaurantPage";
-import Home from "../../components/Home";
-import useLang, { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from "./useLang";
 
 function NotFound() {
     const lang = useLang();
@@ -21,12 +17,13 @@ function NotFound() {
     );
 }
 
+// Parent route of every page: checks the language once, then renders the matching child
 function LanguageLayout() {
-  const { lang } = useParams();
+    const { lang } = useParams();
 
-  if (!SUPPORTED_LANGUAGES.includes(lang.toLowerCase())) return <NotFound />;
+    if (!SUPPORTED_LANGUAGES.includes(lang.toLowerCase())) return <NotFound />;
 
-  return <Outlet />;
+    return <Outlet />; // <Outlet /> = the place where the child route is shown
 }
 
 function AppRoutes({ onOpenModal }) {

@@ -1,89 +1,120 @@
-import { useEffect, useState } from "react";
-import { useLocation } from "react-router";
-import "./App.css";
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router';
+import useLang from './components_d/routing/useLang';
+import useUiText from './components_d/routing/useUiText';
+import './App.css';
+import DModal from './components_d/dModal';
+import Test from './components_d/testContent';
+import RestaurantSelection from './components_d/restaurant/restaurantSelectionModal'
+import ImageSlider from './components_d/imageSlider';
+import AppRoutes from './components_d/routing/appRoutes';
+import ParkSelector from './components_d/park/parkDropdown';
+import SenderComponent from './components_d/routing/secondCond';
 import Navbar from "./components/Navbar";
-import Home from "./components/Home";
-import Login from "./components/Login";
-import Signup from "./components/signup";
-import Password from "./components/Password";
+import Footer from './components_d/footer';
+
+console.log('1. App.jsx imports loaded:', { DModal, Test, RestaurantSelection, ImageSlider, AppRoutes });
 
 function App() {
-  const [activeModal, setActiveModal] = useState(null);
-  const { pathname } = useLocation();
+    console.log('2. App component starting...');
+    const [activeModal, setActiveModal] = useState(null);
+    console.log('3. State initialized. Calling useLocation...');
 
-  useEffect(() => {
-    setActiveModal(null);
-  }, [pathname]);
+    const { pathname } = useLocation();
+    console.log('4. Current pathname:', pathname);
 
-  const openModal = (modalName) => {
-    console.log("Event: openModal called with:", modalName);
-    setActiveModal(modalName);
-  };
+    const lang = useLang();
+    const t = useUiText('app');
+    console.log('7. Current Lang:', lang, 'and UiText:', t('reservationTitle'));
 
-  const closeModal = () => {
-    setActiveModal(null);
-  };
+    useEffect(() => {
+        document.documentElement.lang = lang;
+    }, [lang]);
 
-  const modalContent = {
-    login: {
-      title: "Login",
-      content: (
-        <Login
-          onOpenSignup={() => openModal("signup")}
-          onOpenForgotPassword={() => openModal("forgotPassword")}
-        />
-      ),
-    },
-    signup: {
-      title: "Sign Up",
-      content: <Signup onOpenLogin={() => openModal("login")} />,
-    },
-    forgotPassword: {
-      title: "Reset Password",
-      content: <Password onOpenLogin={() => openModal("login")} />,
-    },
-  };
+    // App stays mounted when the page changes, so the modal would stay open on top
+    // of the new page. This closes it every time the URL path changes
+    // (a click on a restaurant, but also the browser's back button).
+    useEffect(() => {
+        console.log('5. useEffect triggered on pathname change:', pathname);
+        setActiveModal(null);
+    }, [pathname]);
+    
+    const openModal = (modalName) => {
+        console.log('Event: openModal called with:', modalName);
+        setActiveModal(modalName);
+    };
 
-  const currentModal = modalContent[activeModal];
+    const closeModal = () => {
+        console.log('Event: closeModal called');
+        setActiveModal(null);
+    };
 
-  return (
-    <main>
-      <header className="header">
-        <Navbar onOpenModal={openModal} />
-      </header>
+    const modalContent = {
+        test: {
+            title: t('aboutTitle'),
+            content: <Test />
+        },
 
-      <Home />
+        restaurants: {
+            title: t('restaurantsTitle'),
+            content: <RestaurantSelection />
+        },
 
-      {currentModal && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0,0,0,0.5)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            zIndex: 1000,
-          }}
-        >
-          <div
-            style={{
-              background: "#fff",
-              padding: "1rem",
-              borderRadius: 8,
-              minWidth: 300,
-            }}
-          >
-            <button onClick={closeModal} style={{ float: "right" }}>
-              X
-            </button>
-            <h2>{currentModal.title}</h2>
-            {currentModal.content}
-          </div>
-        </div>
-      )}
-    </main>
-  );
+        menu: {
+            title: t('menuTitle'),
+            content: <p>{t('menuSoon')}</p>
+        },
+
+        reservation: {
+            title: t('reservationTitle'),
+            content: <p>{t('reservationSoon')}</p>
+        }
+    };
+
+
+
+    const slideData = [
+
+    ];
+
+    const currentModal = modalContent[activeModal];
+
+    console.log('6. Rendering App JSX. currentModal:', currentModal);
+
+    return (
+        <main>
+            <header className="header">
+                <h1>Port of Troy</h1>
+
+                <button onClick={() => openModal('test')}>
+                    {t('aboutButton')}
+                </button>
+
+                
+                <button onClick={() => openModal('restaurants')}>
+                    {t('restaurantsButton')}
+                </button>
+
+                <ParkSelector label={t('parksButton')}/>
+            </header>
+
+
+            <SenderComponent />
+
+            <AppRoutes onOpenModal={openModal} />
+
+            <DModal
+                isOpen={Boolean(currentModal)}
+                title={currentModal?.title}
+                onClose={closeModal}
+            >
+                {currentModal?.content}
+            </DModal>
+
+            <Footer />
+
+        </main>
+    );
 }
 
 export default App;
