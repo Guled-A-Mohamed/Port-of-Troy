@@ -1,0 +1,58 @@
+import { useNavigate, useLocation } from "react-router";
+import "./Style.css";
+
+export default function Navbar({ onOpenModal }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const pathSegments = location.pathname.split("/");
+  const currentLang = pathSegments[1] || "nl";
+
+  return (
+    <nav className="my-navbar">
+      <div className="navbar-brand">
+        <span className="logo-box">Logo</span>
+        <span className="park-name">Park name</span>
+      </div>
+
+      <ul className="my-grid">
+        <li>
+          <button
+            onClick={() => navigate(`/${currentLang}/home`)}
+            className="my-button"
+          >
+            Home
+          </button>
+        </li>
+        <li>
+          <button onClick={() => onOpenModal("test")} className="my-button">
+            Our parks
+          </button>
+        </li>
+        <li>
+          <button
+            onClick={() => onOpenModal("restaurants")}
+            className="my-button"
+          >
+            Restaurant
+          </button>
+        </li>
+        <li>
+          <button onClick={() => onOpenModal("test")} className="my-button">
+            Contact
+          </button>
+        </li>
+        <li>
+          <button onClick={() => onOpenModal("test")} className="my-button">
+            More
+          </button>
+        </li>
+        <li>
+          <button onClick={() => onOpenModal("login")} className="my-button">
+            Login
+          </button>
+        </li>
+      </ul>
+    </nav>
+  );
+}
