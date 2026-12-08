@@ -85,7 +85,8 @@ function Accommodations({ plaats }) {
                         key={huis.id}
                         huis={huis}
                         priceText={t('priceFrom', { price: formatPrice(huis.prijs) })}
-                        path={`/${lang}/accommodation/${toSlug(huis.naam)}`}
+                        // path={`/${lang}/accommodation/${toSlug(huis.naam)}`}
+                        path={'#'}
                         viewText={t('view')}
                     />
                 ))}

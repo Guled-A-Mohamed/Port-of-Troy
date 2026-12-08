@@ -9,7 +9,7 @@ export default defineConfig({
     server: {
       proxy: {
         '/api': {
-          target: 'http://localhost/schoolproject/Port-of-Troy/Backend', // where Apache serves LanJson.php',
+          target: 'http://localhost/Port-of-Troy/Backend', // where Apache serves LanJson.php',
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, ''),    // /api/LanJson.php -> /LanJson.php
 
