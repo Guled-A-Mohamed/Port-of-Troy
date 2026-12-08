@@ -60,7 +60,7 @@ function Huizen() {
     useEffect(() => {
         async function loadhuizen() {
             try {
-                const res = await fetch('http://localhost:8081/huizen')
+                const res = await fetch('/huizen')
                 const data = await res.json()
                 setHuizen(data)
             }
@@ -79,6 +79,22 @@ function Huizen() {
 
     const changeTot = (e) => {
         setTot(e.target.value)
+    }
+
+    const boek = async (thing) => {
+        if (!window.confirm(`${thing.naam} boeken van ${van} t/m ${tot}?`)) return
+
+        try {
+            const res = await fetch("/reserveringen", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ huis_id: thing.id, van, tot })
+            })
+            const data = await res.json()
+            alert(data.message)
+        } catch (err) {
+            alert("Kan de server niet bereiken")
+        }
     }
 
     const nachten = aantalNachten(van, tot)
@@ -106,8 +122,10 @@ function Huizen() {
             <ul>
                 {filtered.map((thing) => (
                     <li key={thing.id}>
-                        {thing.naam} – aantal gasten:{thing.gasten}- {thing.plaats} – {van} t/m {tot} ({nachten} nachten) –
-                        totaal €{(thing.prijs * nachten).toFixed(2)} 
+                        {thing.naam} – aantal gasten: {thing.gasten} – {thing.plaats} – {van} t/m {tot} ({nachten} nachten) –
+                        totaal €{(thing.prijs * nachten).toFixed(2)}
+                        {" "}
+                        <button onClick={() => boek(thing)}>Boek</button>
                     </li>
                 ))}
             </ul>

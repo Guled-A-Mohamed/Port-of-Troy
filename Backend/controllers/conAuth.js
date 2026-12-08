@@ -24,9 +24,13 @@ export const register = (req, res) => {
         const hashedPassword = await bcrypt.hash(password, 8)
 
         const nieuweGebruiker = {
-            voornaam, achternaam, straat, huisnummer,
+            voornaam,
+            achternaam,
+            straat,
+            huisnummer,
             plaats: stad,
-            telefoonnummer, email,
+            telefoonnummer,
+            email,
             wachtwoord: hashedPassword
         }
 
@@ -95,4 +99,43 @@ export const logout = (req, res) => {
 export const me = (req, res) => {
     if (!req.user) return res.status(401).json({ user: null })
     return res.json({ user: req.user })
+}
+
+export const profiel = (req, res) => {
+    if (!req.user) {
+        return res.status(401).json({ message: "Log eerst in" })
+    }
+
+    const userSql = `SELECT id, voornaam, achternaam, straat, huisnummer, plaats, telefoonnummer, email
+                     FROM users WHERE id = ?`
+
+    database.query(userSql, [req.user.id], (error, users) => {
+        if (error || users.length === 0) {
+            console.log(error)
+            return res.status(500).json({ message: "Kon profiel niet laden" })
+        }
+
+        const resSql = `SELECT reservering.id,
+                               huizen.naam,
+                               huizen.gasten,
+                               park_locatie.plaats,
+                               reservering.vanaf,
+                               reservering.tot,
+                               DATEDIFF(reservering.tot, reservering.vanaf) AS nachten,
+                               huizen.prijs AS prijs_per_nacht,
+                               huizen.prijs * DATEDIFF(reservering.tot, reservering.vanaf) AS totaalprijs
+                        FROM reservering
+                        JOIN huizen ON reservering.huis_id = huizen.id
+                        JOIN park_locatie ON huizen.location_id = park_locatie.locatie_id
+                        WHERE reservering.User_id = ?
+                        ORDER BY reservering.vanaf`
+
+        database.query(resSql, [req.user.id], (error, reserveringen) => {
+            if (error) {
+                console.log(error)
+                return res.status(500).json({ message: "Kon reserveringen niet laden" })
+            }
+            return res.json({ user: users[0], reserveringen })
+        })
+    })
 }

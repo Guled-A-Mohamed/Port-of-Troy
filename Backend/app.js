@@ -4,12 +4,12 @@ import huizen from './routes/huizen.js'
 import users from './routes/user.js'
 import pages from './routes/pages.js'
 import auth from './routes/auth.js'
-import express from  'express'
+import express from 'express'
 import path from 'path'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
 
-
+import reserveringen from './routes/reserveringen.js'
 
 //console.log(__dirname)
 const app = express()
@@ -21,12 +21,14 @@ app.use(express.json())
 app.use(cookieParser())
 
 app.use(huizen)
+app.use('/reserveringen', reserveringen)
+
 app.use(users)
 app.use(pages)
-app.use("/auth",auth)
+app.use("/auth", auth)
 
 //app.use(pages)
 
-app.listen(8081,() =>{
+app.listen(8081, () => {
     console.log("listening")
 })

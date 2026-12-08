@@ -6,14 +6,32 @@ import Home from "./components/Home";
 import Login from "./components/Login";
 import Signup from "./components/signup";
 import Password from "./components/Password";
+import Profiel from "./components/profiel"
+import Huizen from "./huizen_component"
 
 function App() {
   const [activeModal, setActiveModal] = useState(null);
+  const [user, setUser] = useState(null);
   const { pathname } = useLocation();
 
   useEffect(() => {
     setActiveModal(null);
   }, [pathname]);
+
+  useEffect(() => {
+    async function checkLogin() {
+      try {
+        const res = await fetch("/auth/me");
+        if (res.ok) {
+          const data = await res.json();
+          setUser(data.user);
+        }
+      } catch (err) {
+        // backend niet bereikbaar: niet ingelogd
+      }
+    }
+    checkLogin();
+  }, []);
 
   const openModal = (modalName) => {
     console.log("Event: openModal called with:", modalName);
@@ -31,6 +49,8 @@ function App() {
         <Login
           onOpenSignup={() => openModal("signup")}
           onOpenForgotPassword={() => openModal("forgotPassword")}
+          onLogin={(u) => setUser(u)}
+          onLogout={() => setUser(null)}
         />
       ),
     },
@@ -46,13 +66,20 @@ function App() {
 
   const currentModal = modalContent[activeModal];
 
+  let pagina = <Home />;
+  if (pathname.endsWith("/profiel") && user) {
+    pagina = <Profiel />;
+  } else if (pathname.endsWith("/boeken")) {
+    pagina = <Huizen />;
+  }
+
   return (
     <main>
       <header className="header">
-        <Navbar onOpenModal={openModal} />
+        <Navbar onOpenModal={openModal} user={user} />
       </header>
 
-      <Home />
+      {pagina}
 
       {currentModal && (
         <div

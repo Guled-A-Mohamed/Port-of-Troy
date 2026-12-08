@@ -11,7 +11,7 @@ export default defineConfig({
       '/auth': 'http://127.0.0.1:8081',
       '/huizen': 'http://127.0.0.1:8081',
       '/users': 'http://127.0.0.1:8081',
-
+      '/reserveringen': 'http://127.0.0.1:8081',
       // PHP via Apache (LanJson.php)
       '/api': {
         target: 'http://localhost/schoolproject/Port-of-Troy/Backend',
