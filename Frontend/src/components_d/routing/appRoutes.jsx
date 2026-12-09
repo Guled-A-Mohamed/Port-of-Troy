@@ -1,7 +1,9 @@
-import { Link, Navigate, Outlet, Route, Routes, useParams } from "react-router";
-import RestaurantPage from "../restaurant/restaurantPage";
-import Home from "../../components/Home";
-import useLang, { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from "./useLang";
+import { Link, Navigate, Outlet, Route, Routes, useParams } from 'react-router';
+import RestaurantPage from '../restaurant/restaurantPage';
+import ParkSpecificPage from '../park/parkSpecificPage';
+import useLang, { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from './useLang';
+import useUiText from './useUiText';
+
 
 function NotFound() {
     const lang = useLang();
@@ -17,40 +19,39 @@ function NotFound() {
     );
 }
 
+// Parent route of every page: checks the language once, then renders the matching child
 function LanguageLayout() {
-  const { lang } = useParams();
+    const { lang } = useParams();
 
-  if (!SUPPORTED_LANGUAGES.includes(lang.toLowerCase())) return <NotFound />;
+    if (!SUPPORTED_LANGUAGES.includes(lang.toLowerCase())) return <NotFound />;
 
-  return <Outlet />;
+    return <Outlet />; // <Outlet /> = the place where the child route is shown
 }
 
 function AppRoutes({ onOpenModal }) {
-  return (
-    <Routes>
-      <Route
-        path="/"
-        element={<Navigate to={`/${DEFAULT_LANGUAGE}`} replace />}
-      />
+    return (
+        <Routes>
+            {/* "/" -> "/nl". replace keeps "/" out of the history, so back doesn't loop */}
+            <Route path="/" element={<Navigate to={`/${DEFAULT_LANGUAGE}`} replace />} />
 
-      <Route path="/:lang" element={<LanguageLayout />}>
-        <Route
-          index
-          element={
-            <section>
-              <p>Welkom op de default page van Port of Troy.</p>
-            </section>
-          }
-        />
-        <Route path="home" element={<Home onOpenModal={onOpenModal} />} />
-        <Route
-          path="restaurant/:slug"
-          element={<RestaurantPage onOpenModal={onOpenModal} />}
-        />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
-  );
+            {/* /nl, /nl/restaurant/brasserie-de-gouden-kiel, ... */}
+            <Route path="/:lang" element={<LanguageLayout />}>
+                <Route
+                    index
+                    element={<section><p>Welkom op de default page van Port of Troy.</p></section>}
+                />
+                <Route
+                    path="restaurant/:slug"
+                    element={<RestaurantPage onOpenModal={onOpenModal} />}
+                />
+                <Route
+                    path="park/:slug"
+                    element={<ParkSpecificPage />}
+                />
+                <Route path="*" element={<NotFound />} />
+            </Route>
+        </Routes>
+    );
 }
 
 export default AppRoutes;
