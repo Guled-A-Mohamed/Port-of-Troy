@@ -10,7 +10,6 @@ import ImageSlider from './components_d/imageSlider';
 import AppRoutes from './components_d/routing/appRoutes';
 import ParkSelector from './components_d/park/parkDropdown';
 import SenderComponent from './components_d/routing/secondCond';
-import Navbar from "./components/Navbar";
 import Footer from './components_d/footer';
 
 console.log('1. App.jsx imports loaded:', { DModal, Test, RestaurantSelection, ImageSlider, AppRoutes });
