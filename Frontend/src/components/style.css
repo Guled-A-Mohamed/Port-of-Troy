@@ -1,101 +1,70 @@
-.login-container {
-  max-width: 380px;
-  margin: 0 auto;
-  padding: 25px;
-  background-color: #ffffff;
-  border-radius: 8px;
-  font-family: inherit;
+.my-navbar {
+  background-color: var(--m3);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 20px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-.login-container h2 {
-  margin-top: 0;
-  margin-bottom: 20px;
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--m3);
+  padding: 8px 16px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.logo-img{
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.logo-box {
+  font-weight: bold;
   color: #333;
+}
+
+.park-name {
+  color: #333;
+  font-weight: 500;
+}
+
+.my-grid {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.my-grid li {
+  flex: 1; 
+  display: flex;
+}
+
+.my-button {
+  color: #d8d8d8;
+  background-color:var(--m3);
   text-align: center;
-  font-size: 1.5rem;
-}
-
-.login-form {
-  display: flex;
-  flex-direction: column;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 15px;
-}
-
-.form-group label {
-  margin-bottom: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #444;
-}
-
-.form-group input {
-  padding: 10px 12px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 14px;
-  font-family: inherit;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.form-group input:focus {
-  outline: none;
-  border-color: #666666;
-  box-shadow: 0 0 0 2px rgba(102, 102, 102, 0.15);
-}
-
-.forgot-password-row {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: -8px;
-  margin-bottom: 18px;
-}
-
-.submit-button {
-  background-color: #666666;
-  color: #ffffff;
+  padding: 8px 10px;
+  text-decoration: none;
   border: none;
-  padding: 12px;
   border-radius: 4px;
-  font-size: 14px;
-  font-weight: 600;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
+  width: 100%; 
+  white-space: nowrap;
   transition: background-color 0.2s;
 }
 
-.submit-button:hover {
-  background-color: #444444;
-}
-
-.signup-text {
-  margin-top: 18px;
-  margin-bottom: 0;
-  text-align: center;
-  font-size: 13px;
-  color: #555;
-}
-
-.link-button {
-  background: none;
-  border: none;
-  color: #2c3e50;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: underline;
-  padding: 0;
-  font-family: inherit;
-  font-size: 13px;
-}
-
-.link-button:hover {
-  color: #000000;
-}
-
-.small-link {
-  font-size: 12px;
-  font-weight: 500;
+.my-button:hover {
+  background-color: rgba(128, 128, 128, 0.418)
 }
