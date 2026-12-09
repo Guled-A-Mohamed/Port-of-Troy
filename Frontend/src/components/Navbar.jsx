@@ -11,8 +11,8 @@ export default function Navbar({ onOpenModal, user }) {
   return (
     <nav className="my-navbar">
       <div className="navbar-brand">
-        <span className="logo-box">Logo</span>
-        <span className="park-name">Park name</span>
+        <span className="park-name">Port of Troy</span>
+        <img src="/PTImg.png" alt="Port of Troy logo" className="logo-img" />
       </div>
 
       <ul className="my-grid">
