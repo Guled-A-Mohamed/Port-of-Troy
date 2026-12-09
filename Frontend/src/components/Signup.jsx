@@ -1,35 +1,82 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Signup.css";
 
+const legeForm = {
+  voornaam: "",
+  achternaam: "",
+  straat: "",
+  huisnummer: "",
+  stad: "",
+  telefoonnummer: "",
+  email: "",
+  password: "",
+  passwordConfirm: "",
+};
+
+const velden = [
+  { name: "voornaam", label: "Voornaam", type: "text" },
+  { name: "achternaam", label: "Achternaam", type: "text" },
+  { name: "straat", label: "Straat", type: "text" },
+  { name: "huisnummer", label: "Huisnummer", type: "text" },
+  { name: "stad", label: "Stad", type: "text" },
+  { name: "telefoonnummer", label: "Telefoonnummer", type: "tel" },
+  { name: "email", label: "Email", type: "email" },
+  { name: "password", label: "Wachtwoord", type: "password" },
+  { name: "passwordConfirm", label: "Wachtwoord bevestigen", type: "password" },
+];
+
 function Signup({ onOpenLogin }) {
-  const handleSubmit = (e) => {
+  const [form, setForm] = useState(legeForm);
+  const [message, setMessage] = useState("");
+  const [success, setSuccess] = useState(false);
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Registratieformulier verzonden");
+    try {
+      const res = await fetch("/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      setMessage(data.message);
+      setSuccess(res.ok);
+      if (res.ok) {
+        setForm(legeForm);
+      }
+    } catch (err) {
+      setMessage("Kan de server niet bereiken");
+      setSuccess(false);
+    }
   };
 
   return (
     <div className="signup-container">
       <h2>Sign Up</h2>
       <form onSubmit={handleSubmit} className="signup-form">
-        <div className="form-group">
-          <label htmlFor="signup-username">Username:</label>
-          <input type="text" id="signup-username" name="username" required />
-        </div>
+        {message && (
+          <p className={success ? "success-message" : "error-message"}>
+            {message}
+          </p>
+        )}
 
-        <div className="form-group">
-          <label htmlFor="signup-email">Email:</label>
-          <input type="email" id="signup-email" name="email" required />
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="signup-password">Password:</label>
-          <input
-            type="password"
-            id="signup-password"
-            name="password"
-            required
-          />
-        </div>
+        {velden.map((veld) => (
+          <div className="form-group" key={veld.name}>
+            <label htmlFor={`signup-${veld.name}`}>{veld.label}:</label>
+            <input
+              type={veld.type}
+              id={`signup-${veld.name}`}
+              name={veld.name}
+              value={form[veld.name]}
+              onChange={handleChange}
+              required
+            />
+          </div>
+        ))}
 
         <button type="submit" className="submit-button">
           Sign Up
