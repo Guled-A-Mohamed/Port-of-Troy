@@ -8,7 +8,7 @@ plaats de env in de root van de backend folder
 ## juiste directory
 CD backend
 
-## npm install
+## npm install (required)
 - mysql
 - express
 - cors
