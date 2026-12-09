@@ -1,4 +1,5 @@
 import { useNavigate, useLocation } from "react-router";
+import ptLogo from "./PTImg.png";
 import "./Style.css";
 
 export default function Navbar({ onOpenModal, user }) {
@@ -11,8 +12,10 @@ export default function Navbar({ onOpenModal, user }) {
   return (
     <nav className="my-navbar">
       <div className="navbar-brand">
-        <span className="park-name">Port of Troy</span>
-        <img src="/PTImg.png" alt="Port of Troy logo" className="logo-img" />
+        <span style={{ color: "#d8d8d8" }} className="park-name">
+          Port of Troy
+        </span>
+        <img src={ptLogo} alt="Port of Troy logo" className="logo-img" />
       </div>
 
       <ul className="my-grid">
@@ -29,7 +32,7 @@ export default function Navbar({ onOpenModal, user }) {
             onClick={() => navigate(`/${currentLang}/boeken`)}
             className="my-button"
           >
-            Boeken
+            Booking
           </button>
         </li>
         <li>
