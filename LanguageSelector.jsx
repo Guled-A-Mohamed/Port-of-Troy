@@ -1,115 +1,246 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 
 const languages = [
   { code: 'nl', label: 'Nederlands' },
+  { code: 'fy', label: 'Frysk' },
   { code: 'en', label: 'English' },
-  { code: 'de', label: 'Deutsch' },
-  { code: 'fr', label: 'Français' },
-  { code: 'es', label: 'Español' },
-  { code: 'pt', label: 'Português' },
-  { code: 'it', label: 'Italiano' },
-  { code: 'pl', label: 'Polski' },
-  { code: 'tr', label: 'Türkçe' },
-  { code: 'ar', label: 'العربية' },
-  { code: 'ru', label: 'Русский' },
-  { code: 'uk', label: 'Українська' },
-  { code: 'zh', label: '中文' },
-  { code: 'ja', label: '日本語' },
-  { code: 'ko', label: '한국어' },
-  { code: 'hi', label: 'हिन्दी' },
 ];
 
 const translations = {
-  nl: { label: 'Kies je taal:', greeting: 'Welkom!' },
-  en: { label: 'Choose your language:', greeting: 'Welcome!' },
-  de: { label: 'Wähle deine Sprache:', greeting: 'Willkommen!' },
-  fr: { label: 'Choisissez votre langue :', greeting: 'Bienvenue !' },
-  es: { label: 'Elige tu idioma:', greeting: '¡Bienvenido!' },
-  pt: { label: 'Escolha o seu idioma:', greeting: 'Bem-vindo!' },
-  it: { label: 'Scegli la tua lingua:', greeting: 'Benvenuto!' },
-  pl: { label: 'Wybierz język:', greeting: 'Witamy!' },
-  tr: { label: 'Dilinizi seçin:', greeting: 'Hoş geldiniz!' },
-  ar: { label: ':اختر لغتك', greeting: '!أهلاً بك' },
-  ru: { label: 'Выберите язык:', greeting: 'Добро пожаловать!' },
-  uk: { label: 'Оберіть мову:', greeting: 'Ласкаво просимо!' },
-  zh: { label: '选择您的语言：', greeting: '欢迎！' },
-  ja: { label: '言語を選択してください：', greeting: 'ようこそ！' },
-  ko: { label: '언어를 선택하세요:', greeting: '환영합니다!' },
-  hi: { label: 'अपनी भाषा चुनें:', greeting: 'स्वागत है!' },
+  nl: {
+    remember: 'Taal onthouden',
+    info: 'Slaat je taalkeuze op in de browser voor je volgende bezoek',
+    greeting: 'Welkom!',
+  },
+  fy: {
+    remember: 'Taal ûnthâlde',
+    info: 'Befêstiget dyn taalkar yn de browser foar dyn folgjende besite',
+    greeting: 'Wolkom!',
+  },
+  en: {
+    remember: 'Remember language',
+    info: 'Saves your language choice in your browser for your next visit',
+    greeting: 'Welcome!',
+  },
 };
 
 const styles = {
-  container: {
+  page: {
     fontFamily: 'system-ui, -apple-system, sans-serif',
-    maxWidth: '400px',
+    maxWidth: '420px',
     margin: '40px auto',
     padding: '24px',
-    backgroundColor: '#ffffff',
+    backgroundColor: '#121212',
+    color: '#ffffff',
     borderRadius: '12px',
-    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)',
     textAlign: 'center',
   },
-  selectorRow: {
+  dropdownWrapper: {
+    position: 'relative',
+    display: 'inline-block',
+    marginBottom: '24px',
+  },
+  triggerButton: {
+    padding: '10px 16px',
+    fontSize: '15px',
+    fontWeight: '500',
+    color: '#ffffff',
+    backgroundColor: '#252627',
+    border: '1px solid #3a3b3d',
+    borderRadius: '8px',
+    cursor: 'pointer',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+  },
+  menu: {
+    position: 'absolute',
+    top: 'calc(100% + 8px)',
+    left: '50%',
+    transform: 'translateX(-50%)',
+    width: '260px',
+    backgroundColor: '#1e1f20',
+    borderRadius: '8px',
+    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.6)',
+    border: '1px solid #2e2f31',
+    overflow: 'hidden',
+    zIndex: 100,
+    textAlign: 'left',
+  },
+  toggleHeader: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: '14px 16px',
+    borderBottom: '1px solid #343537',
+    fontSize: '14px',
+    color: '#e3e3e3',
+  },
+  toggleLeft: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px',
+  },
+  switchTrack: (isOn) => ({
+    width: '36px',
+    height: '20px',
+    borderRadius: '999px',
+    backgroundColor: isOn ? '#8ab4f8' : '#757575',
+    position: 'relative',
+    cursor: 'pointer',
+    transition: 'background-color 0.2s ease',
+    flexShrink: 0,
+  }),
+  switchThumb: (isOn) => ({
+    width: '14px',
+    height: '14px',
+    borderRadius: '50%',
+    backgroundColor: isOn ? '#1e1f20' : '#ffffff',
+    position: 'absolute',
+    top: '3px',
+    left: isOn ? '19px' : '3px',
+    transition: 'left 0.2s ease',
+  }),
+  infoIcon: {
+    width: '18px',
+    height: '18px',
+    borderRadius: '50%',
+    border: '1.5px solid #9aa0a6',
+    color: '#9aa0a6',
+    fontSize: '11px',
+    fontWeight: '700',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: '12px',
-    marginBottom: '24px',
+    cursor: 'help',
+    userSelect: 'none',
   },
-  label: {
-    fontSize: '14px',
-    fontWeight: '600',
-    color: '#374151',
+  list: {
+    listStyle: 'none',
+    margin: 0,
+    padding: '6px 0',
+    maxHeight: '340px',
+    overflowY: 'auto',
   },
-  select: {
-    padding: '8px 14px',
-    fontSize: '15px',
-    fontWeight: '500',
-    color: '#111827',
-    backgroundColor: '#f9fafb',
-    border: '1px solid #d1d5db',
-    borderRadius: '8px',
+  listItem: (isSelected) => ({
+    padding: '12px 16px',
+    fontSize: '16px',
+    color: '#f1f3f4',
+    backgroundColor: isSelected ? '#333537' : 'transparent',
     cursor: 'pointer',
-    outline: 'none',
-  },
+    transition: 'background-color 0.15s ease',
+  }),
   title: {
     fontSize: '28px',
-    color: '#111827',
     margin: 0,
   },
 };
 
 export default function LanguageSelector() {
-  const [selectedLang, setSelectedLang] = useState(() => {
-    return localStorage.getItem('appLanguage') || 'nl';
+  const [rememberLang, setRememberLang] = useState(() => {
+    return localStorage.getItem('rememberLanguage') !== 'false';
   });
 
-  const handleLanguageChange = (event) => {
-    const newLang = event.target.value;
-    setSelectedLang(newLang);
-    localStorage.setItem('appLanguage', newLang);
+  const [selectedLang, setSelectedLang] = useState(() => {
+    const shouldRemember = localStorage.getItem('rememberLanguage') !== 'false';
+    if (shouldRemember) {
+      const saved = localStorage.getItem('appLanguage');
+      if (translations[saved]) return saved;
+    }
+    return 'nl';
+  });
+
+  const [isOpen, setIsOpen] = useState(true);
+  const [hoveredCode, setHoveredCode] = useState(null);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const handleToggleRemember = () => {
+    const nextValue = !rememberLang;
+    setRememberLang(nextValue);
+    localStorage.setItem('rememberLanguage', String(nextValue));
+
+    if (nextValue) {
+      localStorage.setItem('appLanguage', selectedLang);
+    } else {
+      localStorage.removeItem('appLanguage');
+    }
   };
 
+  const handleSelectLanguage = (code) => {
+    setSelectedLang(code);
+    if (rememberLang) {
+      localStorage.setItem('appLanguage', code);
+    }
+    setIsOpen(false);
+  };
+
+  const currentLangObj = languages.find((l) => l.code === selectedLang) || languages[0];
   const currentTranslation = translations[selectedLang] || translations.nl;
 
   return (
-    <div style={styles.container} dir={selectedLang === 'ar' ? 'rtl' : 'ltr'}>
-      <div style={styles.selectorRow}>
-        <label htmlFor="language-select" style={styles.label}>
-          {currentTranslation.label}
-        </label>
-        <select
-          id="language-select"
-          style={styles.select}
-          value={selectedLang}
-          onChange={handleLanguageChange}
+    <div style={styles.page}>
+      <div style={styles.dropdownWrapper} ref={dropdownRef}>
+        <button
+          type="button"
+          style={styles.triggerButton}
+          onClick={() => setIsOpen((prev) => !prev)}
         >
-          {languages.map((lang) => (
-            <option key={lang.code} value={lang.code}>
-              {lang.label}
-            </option>
-          ))}
-        </select>
+          <span>{currentLangObj.label}</span>
+          <span style={{ fontSize: '11px' }}>{isOpen ? '▲' : '▼'}</span>
+        </button>
+
+        {isOpen && (
+          <div style={styles.menu}>
+            <div style={styles.toggleHeader}>
+              <div style={styles.toggleLeft}>
+                <div
+                  role="switch"
+                  aria-checked={rememberLang}
+                  tabIndex={0}
+                  style={styles.switchTrack(rememberLang)}
+                  onClick={handleToggleRemember}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') handleToggleRemember();
+                  }}
+                >
+                  <div style={styles.switchThumb(rememberLang)} />
+                </div>
+                <span>{currentTranslation.remember}</span>
+              </div>
+
+              <span style={styles.infoIcon} title={currentTranslation.info}>
+                i
+              </span>
+            </div>
+
+            <ul style={styles.list}>
+              {languages.map((lang) => {
+                const isActive = lang.code === selectedLang || lang.code === hoveredCode;
+                return (
+                  <li
+                    key={lang.code}
+                    style={styles.listItem(isActive)}
+                    onMouseEnter={() => setHoveredCode(lang.code)}
+                    onMouseLeave={() => setHoveredCode(null)}
+                    onClick={() => handleSelectLanguage(lang.code)}
+                  >
+                    {lang.label}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
       </div>
 
       <h1 style={styles.title}>{currentTranslation.greeting}</h1>

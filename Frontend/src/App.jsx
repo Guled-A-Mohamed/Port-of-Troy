@@ -12,6 +12,7 @@ import Navbar from "./components/Navbar";
 import Login from "./components/Login";
 import Signup from "./components/signup";
 import Password from "./components/Password";
+import LanguageSelector from "../../LanguageSelector"
 
 function App() {
   const [activeModal, setActiveModal] = useState(null);
@@ -99,6 +100,8 @@ function App() {
       >
         {currentModal?.content}
       </DModal>
+
+      <LanguageSelector />
 
       <Footer />
     </main>

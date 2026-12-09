@@ -8,13 +8,17 @@ React (Vite -> ESLint)
 
 ### Frontend
 
-#### Installs
+#### Update
 npm install
 
 #### Start
 npm run dev
 
 ### Backend
+npm start
+
+#### Update
+npm install
 
 ## Project Structure
 └── Port-of-Troy/
@@ -33,17 +37,18 @@ npm run dev
     │   └── src/
     │       ├── App.css
     │       ├── App.jsx
-    │       ├── booking.jsx
     │       ├── huizen_component.jsx
+    │       ├── later_App.jsx
+    │       ├── logoPT.png
     │       ├── main.jsx
-    │       ├── register_component.jsx
-    │       ├── reservering.jsx
-    │       ├── Users.jsx
+    │       ├── nepLogin.jsx
+    │       ├── nepRegister.jsx
     │       ├── components_d/
     │       │   ├── contentText.jsx
     │       │   ├── dModal.css
     │       │   ├── dModal.jsx
-    │       │   ├── home.jsx
+    │       │   ├── footer.css
+    │       │   ├── footer.jsx
     │       │   ├── imageSlider.css
     │       │   ├── imageSlider.jsx
     │       │   ├── testContent.jsx
@@ -70,13 +75,25 @@ npm run dev
     │       │   │   ├── parkDropdown.jsx
     │       │   │   └── parkSpecificPage.jsx
     │       │   └── accomodaties/
+    │       │       ├── accomodaties.css
     │       │       ├── accomodaties.jsx
     │       │       └── huisData.js
     │       └── components/
     │           ├── Dropdown.jsx
+    │           ├── Home.css
+    │           ├── Home.jsx
+    │           ├── Login.css
+    │           ├── Login.jsx
+    │           ├── More.jsx
     │           ├── Navbar.jsx
-    │           └── Style.css
+    │           ├── Password.jsx
+    │           ├── profiel.jsx
+    │           ├── PTImg.png
+    │           ├── Signup.css
+    │           ├── Signup.jsx
+    │           └── style.css
     └── Backend/
+        ├── .env
         ├── .gitignore
         ├── app.js
         ├── db_conection.jsx
@@ -84,19 +101,23 @@ npm run dev
         ├── package-lock.json
         ├── package.json
         ├── README.md
+        ├── views/
+        │   ├── index.hbs
+        │   ├── login.hbs
+        │   └── register.hbs
         ├── routes/
         │   ├── auth.js
         │   ├── db.js
         │   ├── huizen.js
         │   ├── pages.js
+        │   ├── reserveringen.js
         │   ├── testPage.js
-        │   ├── user.js
-        │   └── public/
-        │       ├── index.html
-        │       ├── register.html
-        │       └── style.css
+        │   └── user.js
+        ├── public/
+        │   └── style.css
         ├── controllers/
-        │   └── conAuth.js
+        │   ├── conAuth.js
+        │   └── conReservering.js
         └── LanJsons/
             ├── NL/
             │   ├── UI/
@@ -122,7 +143,7 @@ npm run dev
             │   │   ├── ristorante-scoglio-bianco.json
             │   │   ├── seaside-grill-poseidon.json
             │   │   └── taberna-o-navegador.json
-            │   ├── Parks/
+            │   ├── Park/
             │   │   ├── baia-di-ulisse.json
             │   │   ├── cabo-da-roca.json
             │   │   ├── costa-de-la-luz.json
@@ -159,7 +180,7 @@ npm run dev
             │   │   ├── ristorante-scoglio-bianco.json
             │   │   ├── seaside-grill-poseidon.json
             │   │   └── taberna-o-navegador.json
-            │   ├── Parks/
+            │   ├── Park/
             │   │   ├── baia-di-ulisse.json
             │   │   ├── cabo-da-roca.json
             │   │   ├── costa-de-la-luz.json
@@ -196,7 +217,7 @@ npm run dev
                 │   ├── ristorante-scoglio-bianco.json
                 │   ├── seaside-grill-poseidon.json
                 │   └── taberna-o-navegador.json
-                ├── Parks/
+                ├── Park/
                 │   ├── baia-di-ulisse.json
                 │   ├── cabo-da-roca.json
                 │   ├── costa-de-la-luz.json
@@ -211,7 +232,8 @@ npm run dev
                     └── Text 1.json
 
 
+
 ## Dev notes
 schoolproject folder name mentions
-http://localhost/schoolproject/Port-of-Troy/Backend
+http://localhost/schoolproject/Port-of-Troy/Backend >> http://localhost/Port-of-Troy/Backend
 
