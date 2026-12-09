@@ -1,13 +1,12 @@
 import express from 'express'
-import { register } from '../controllers/conAuth.js'
+import { register, login, logout, isLoggedIn, me, profiel } from '../controllers/conAuth.js'
+
 const router = express.Router()
 
-
-const name = register.name;
-const email = register.email;
-
 router.post('/register', register)
-
-
+router.post('/login', login)
+router.post('/logout', logout)
+router.get('/me', isLoggedIn, me)
+router.get('/profiel', isLoggedIn, profiel)
 
 export default router

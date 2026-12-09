@@ -1,7 +1,7 @@
 import { useNavigate, useLocation } from "react-router";
 import "./Style.css";
 
-export default function Navbar({ onOpenModal }) {
+export default function Navbar({ onOpenModal, user }) {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -22,6 +22,14 @@ export default function Navbar({ onOpenModal }) {
             className="my-button"
           >
             Home
+          </button>
+        </li>
+        <li>
+          <button
+            onClick={() => navigate(`/${currentLang}/boeken`)}
+            className="my-button"
+          >
+            Boeken
           </button>
         </li>
         <li>
@@ -47,6 +55,16 @@ export default function Navbar({ onOpenModal }) {
             More
           </button>
         </li>
+        {user && (
+          <li>
+            <button
+              onClick={() => navigate(`/${currentLang}/profiel`)}
+              className="my-button"
+            >
+              Profiel
+            </button>
+          </li>
+        )}
         <li>
           <button onClick={() => onOpenModal("login")} className="my-button">
             Login
