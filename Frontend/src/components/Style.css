@@ -1,62 +1,43 @@
 .my-navbar {
-  background-color: var(--m3);
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 10px 20px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.navbar-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   background-color: #d8d8d8;
-  padding: 8px 16px;
-  border-radius: 4px;
-  white-space: nowrap;
+  border-bottom: 1px solid #ccc;
+  width: 100%;
 }
 
-.logo-box {
-  font-weight: bold;
+.my-title {
   color: #333;
-}
-
-.park-name {
-  color: #333;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  padding: 6px 10px;
+  margin: 0;
 }
 
 .my-grid {
-  display: flex;
-  flex-direction: row;
-  flex: 1;
-  gap: 10px;
-  padding: 0;
+  background-color: #666666;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding: 16px;
   margin: 0;
   list-style: none;
 }
 
-.my-grid li {
-  flex: 1; 
-  display: flex;
-}
-
 .my-button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
   background-color: #d8d8d8;
   color: #333;
   text-align: center;
-  padding: 8px 10px;
+  padding: 4px 6px;
   text-decoration: none;
   border: none;
   border-radius: 4px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 500;
   cursor: pointer;
-  width: 100%; 
-  white-space: nowrap;
   transition: background-color 0.2s;
 }
 
