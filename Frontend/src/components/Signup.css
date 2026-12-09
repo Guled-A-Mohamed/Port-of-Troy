@@ -88,3 +88,22 @@
 .link-button:hover {
   color: #000000;
 }
+.signup-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.signup-form .full-width {
+  grid-column: 1 / -1;
+}
+
+.signup-container {
+  max-width: 600px;
+}
+
+@media (max-width: 500px) {
+  .signup-form {
+    grid-template-columns: 1fr;
+  }
+}
