@@ -12,12 +12,17 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background-color: #d8d8d8;
+  background-color: var(--m3);
   padding: 8px 16px;
   border-radius: 4px;
   white-space: nowrap;
 }
-
+.logo-img{
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+}
 .logo-box {
   font-weight: bold;
   color: #333;
@@ -44,8 +49,8 @@
 }
 
 .my-button {
-  background-color: #d8d8d8;
-  color: #333;
+  color: #d8d8d8;
+  background-color:var(--m3);
   text-align: center;
   padding: 8px 10px;
   text-decoration: none;
@@ -61,5 +66,5 @@
 }
 
 .my-button:hover {
-  background-color: #c0c0c0;
+  background-color: rgba(128, 128, 128, 0.418)
 }
