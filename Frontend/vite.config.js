@@ -15,7 +15,7 @@ export default defineConfig({
 
       // PHP via Apache (LanJson.php)
       '/api': {
-        target: 'http://localhost/Port-of-Troy/Backend',
+        target: 'http://localhost/schoolproject/Port-of-Troy/Backend',
         changeOrigin: true,
         // /api/LanJson.php -> /LanJson.php
         rewrite: (path) => path.replace(/^\/api/, ''),
