@@ -1,0 +1,41 @@
+:root {
+    --utility-bar-height: 40px;
+    --utility-bar-bg: var(--m2);
+    --utility-bar-text: var(--white);
+    --utility-bar-border: var(--dg);
+    --utility-bar-gap: 16px;
+    --utility-bar-focus: var(--m4);
+}
+
+.utility-bar {
+    width: 100%;
+    min-height: var(--utility-bar-height);
+    background-color: var(--utility-bar-bg);
+    color: var(--utility-bar-text);
+    border-bottom: 1px solid var(--utility-bar-border);
+    font-size: 14px;
+}
+
+.utility-bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--utility-bar-gap);
+    min-height: var(--utility-bar-height);
+    padding: 0 var(--utility-bar-gap);
+}
+
+.utility-bar__start,
+.utility-bar__end {
+    display: flex;
+    align-items: center;
+    gap: var(--utility-bar-gap);
+}
+
+/* Visible keyboard focus for links and buttons inside the bar (WCAG 2.4.7) */
+.utility-bar a:focus-visible,
+.utility-bar button:focus-visible,
+.utility-bar [role="switch"]:focus-visible {
+    outline: 2px solid var(--utility-bar-focus);
+    outline-offset: 2px;
+}

@@ -13,6 +13,7 @@ import Login from "./components/Login";
 import Signup from "./components/signup";
 import Password from "./components/Password";
 import LanguageSelector from "../../LanguageSelector"
+import UtilityBar from "./components_d/utilityBar";
 
 function App() {
   const [activeModal, setActiveModal] = useState(null);
@@ -91,6 +92,8 @@ function App() {
         <Navbar onOpenModal={openModal} user={user} />
       </header>
 
+      <UtilityBar start={<span>Port of Troy</span>} end={<LanguageSelector />} />
+
       <AppRoutes onOpenModal={openModal} user={user} authChecked={authChecked} />
 
       <DModal
@@ -100,8 +103,6 @@ function App() {
       >
         {currentModal?.content}
       </DModal>
-
-      <LanguageSelector />
 
       <Footer />
     </main>

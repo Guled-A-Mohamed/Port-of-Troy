@@ -1,63 +1,62 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useId } from 'react';
+import { useLocation, useNavigate } from 'react-router';
+import useLang, {
+  SUPPORTED_LANGUAGES,
+  LANGUAGE_STORAGE_KEY,
+  REMEMBER_STORAGE_KEY,
+} from './Frontend/src/components_d/routing/useLang';
 
-const languages = [
-  { code: 'nl', label: 'Nederlands' },
-  { code: 'fy', label: 'Frysk' },
-  { code: 'en', label: 'English' },
-];
+const LANGUAGE_LABELS = {
+  nl: 'Nederlands',
+  fy: 'Frysk',
+  en: 'English',
+};
+
+// Built from the router's list, so a new language only needs adding in useLang.jsx
+const languages = SUPPORTED_LANGUAGES.map((code) => ({
+  code,
+  label: LANGUAGE_LABELS[code] ?? code,
+}));
 
 const translations = {
   nl: {
     remember: 'Taal onthouden',
     info: 'Slaat je taalkeuze op in de browser voor je volgende bezoek',
-    greeting: 'Welkom!',
   },
   fy: {
     remember: 'Taal ûnthâlde',
     info: 'Befêstiget dyn taalkar yn de browser foar dyn folgjende besite',
-    greeting: 'Wolkom!',
   },
   en: {
     remember: 'Remember language',
     info: 'Saves your language choice in your browser for your next visit',
-    greeting: 'Welcome!',
   },
 };
 
 const styles = {
-  page: {
-    fontFamily: 'system-ui, -apple-system, sans-serif',
-    maxWidth: '420px',
-    margin: '40px auto',
-    padding: '24px',
-    backgroundColor: '#121212',
-    color: '#ffffff',
-    borderRadius: '12px',
-    textAlign: 'center',
-  },
+  // Wrapper is anchor for the absolutely positioned menu
   dropdownWrapper: {
     position: 'relative',
     display: 'inline-block',
-    marginBottom: '24px',
   },
   triggerButton: {
-    padding: '10px 16px',
-    fontSize: '15px',
-    fontWeight: '500',
-    color: '#ffffff',
-    backgroundColor: '#252627',
-    border: '1px solid #3a3b3d',
-    borderRadius: '8px',
+    padding: '6px 10px',
+    fontSize: '14px',
+    fontFamily: 'inherit',
+    color: 'var(--white, #ffffff)',
+    backgroundColor: 'transparent',
+    border: '1px solid transparent',
+    borderRadius: '6px',
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
-    gap: '10px',
+    gap: '8px',
   },
   menu: {
     position: 'absolute',
     top: 'calc(100% + 8px)',
-    left: '50%',
-    transform: 'translateX(-50%)',
+    // Anchor to the right edge so the menu never leaves the viewport
+    right: 0,
     width: '260px',
     backgroundColor: '#1e1f20',
     borderRadius: '8px',
@@ -122,37 +121,38 @@ const styles = {
     maxHeight: '340px',
     overflowY: 'auto',
   },
-  listItem: (isSelected) => ({
+  // Real <button> so keyboard and screen reader users can pick a language
+  optionButton: (isSelected) => ({
+    display: 'block',
+    width: '100%',
     padding: '12px 16px',
     fontSize: '16px',
+    fontFamily: 'inherit',
+    textAlign: 'left',
     color: '#f1f3f4',
     backgroundColor: isSelected ? '#333537' : 'transparent',
+    border: 'none',
     cursor: 'pointer',
     transition: 'background-color 0.15s ease',
   }),
-  title: {
-    fontSize: '28px',
-    margin: 0,
-  },
 };
 
 export default function LanguageSelector() {
   const [rememberLang, setRememberLang] = useState(() => {
-    return localStorage.getItem('rememberLanguage') !== 'false';
+    return localStorage.getItem(REMEMBER_STORAGE_KEY) !== 'false';
   });
 
-  const [selectedLang, setSelectedLang] = useState(() => {
-    const shouldRemember = localStorage.getItem('rememberLanguage') !== 'false';
-    if (shouldRemember) {
-      const saved = localStorage.getItem('appLanguage');
-      if (translations[saved]) return saved;
-    }
-    return 'nl';
-  });
+  // The URL is the single source of truth for the current language
+  const selectedLang = useLang();
+  const navigate = useNavigate();
+  const { pathname, search, hash } = useLocation();
 
-  const [isOpen, setIsOpen] = useState(true);
+  // Closed by default: the bar should only show the current language
+  const [isOpen, setIsOpen] = useState(false);
   const [hoveredCode, setHoveredCode] = useState(null);
   const dropdownRef = useRef(null);
+  const triggerRef = useRef(null);
+  const menuId = useId();
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -160,90 +160,113 @@ export default function LanguageSelector() {
         setIsOpen(false);
       }
     };
+    // Escape closes the menu and returns focus to the trigger (WCAG 2.1.1)
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   const handleToggleRemember = () => {
     const nextValue = !rememberLang;
     setRememberLang(nextValue);
-    localStorage.setItem('rememberLanguage', String(nextValue));
+    localStorage.setItem(REMEMBER_STORAGE_KEY, String(nextValue));
 
     if (nextValue) {
-      localStorage.setItem('appLanguage', selectedLang);
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, selectedLang);
     } else {
-      localStorage.removeItem('appLanguage');
+      localStorage.removeItem(LANGUAGE_STORAGE_KEY);
     }
   };
 
   const handleSelectLanguage = (code) => {
-    setSelectedLang(code);
+    // Swap only the first URL segment: /nl/boeken -> /fy/boeken
+    const segments = pathname.split('/');
+    segments[1] = code;
+    navigate(`${segments.join('/')}${search}${hash}`);
+
     if (rememberLang) {
-      localStorage.setItem('appLanguage', code);
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
     }
     setIsOpen(false);
+    triggerRef.current?.focus();
   };
 
   const currentLangObj = languages.find((l) => l.code === selectedLang) || languages[0];
   const currentTranslation = translations[selectedLang] || translations.nl;
 
   return (
-    <div style={styles.page}>
-      <div style={styles.dropdownWrapper} ref={dropdownRef}>
-        <button
-          type="button"
-          style={styles.triggerButton}
-          onClick={() => setIsOpen((prev) => !prev)}
-        >
-          <span>{currentLangObj.label}</span>
-          <span style={{ fontSize: '11px' }}>{isOpen ? '▲' : '▼'}</span>
-        </button>
+    <div style={styles.dropdownWrapper} ref={dropdownRef}>
+      <button
+        type="button"
+        ref={triggerRef}
+        style={styles.triggerButton}
+        aria-haspopup="true"
+        aria-expanded={isOpen}
+        aria-controls={menuId}
+        onClick={() => setIsOpen((prev) => !prev)}
+      >
+        <span lang={currentLangObj.code}>{currentLangObj.label}</span>
+        <span aria-hidden="true" style={{ fontSize: '11px' }}>{isOpen ? '▲' : '▼'}</span>
+      </button>
 
-        {isOpen && (
-          <div style={styles.menu}>
-            <div style={styles.toggleHeader}>
-              <div style={styles.toggleLeft}>
-                <div
-                  role="switch"
-                  aria-checked={rememberLang}
-                  tabIndex={0}
-                  style={styles.switchTrack(rememberLang)}
-                  onClick={handleToggleRemember}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') handleToggleRemember();
-                  }}
-                >
-                  <div style={styles.switchThumb(rememberLang)} />
-                </div>
-                <span>{currentTranslation.remember}</span>
+      {isOpen && (
+        <div id={menuId} style={styles.menu}>
+          <div style={styles.toggleHeader}>
+            <div style={styles.toggleLeft}>
+              <div
+                role="switch"
+                aria-checked={rememberLang}
+                aria-label={currentTranslation.remember}
+                tabIndex={0}
+                style={styles.switchTrack(rememberLang)}
+                onClick={handleToggleRemember}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') handleToggleRemember();
+                }}
+              >
+                <div style={styles.switchThumb(rememberLang)} />
               </div>
-
-              <span style={styles.infoIcon} title={currentTranslation.info}>
-                i
-              </span>
+              <span>{currentTranslation.remember}</span>
             </div>
 
-            <ul style={styles.list}>
-              {languages.map((lang) => {
-                const isActive = lang.code === selectedLang || lang.code === hoveredCode;
-                return (
-                  <li
-                    key={lang.code}
-                    style={styles.listItem(isActive)}
+            <span style={styles.infoIcon} title={currentTranslation.info}>
+              i
+            </span>
+          </div>
+
+          <ul style={styles.list}>
+            {languages.map((lang) => {
+              const isActive = lang.code === selectedLang || lang.code === hoveredCode;
+              return (
+                <li key={lang.code}>
+                  <button
+                    type="button"
+                    lang={lang.code}
+                    aria-current={lang.code === selectedLang ? 'true' : undefined}
+                    style={styles.optionButton(isActive)}
                     onMouseEnter={() => setHoveredCode(lang.code)}
                     onMouseLeave={() => setHoveredCode(null)}
+                    onFocus={() => setHoveredCode(lang.code)}
+                    onBlur={() => setHoveredCode(null)}
                     onClick={() => handleSelectLanguage(lang.code)}
                   >
                     {lang.label}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
-      </div>
-
-      <h1 style={styles.title}>{currentTranslation.greeting}</h1>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
