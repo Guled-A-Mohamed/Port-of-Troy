@@ -15,7 +15,9 @@ export default function Navbar({ onOpenModal, user }) {
     // aria-label lets screen readers tell this navigation apart from others (WCAG)
     <nav className="my-navbar" aria-label="Main">
       <div className="navbar-brand">
-        <span className="park-name">Port of Troy</span>
+        <span style={{ color: "white" }} className="park-name">
+          Port of Troy
+        </span>
         <img src="/PTImg.png" alt="Port of Troy logo" className="logo-img" />
       </div>
 
