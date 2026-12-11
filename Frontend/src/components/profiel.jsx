@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import "./profiel.css"
 
 function formatDatum(datum) {
     return new Date(datum).toLocaleDateString("nl-NL")
@@ -91,33 +92,41 @@ function Profiel() {
     )
 
     return (
-        <main className="profiel-container">
-            <h2>Mijn profiel</h2>
-            <ul className="profiel-gegevens">
-                <li>Naam: {user.voornaam} {user.achternaam}</li>
-                <li>Adres: {user.straat} {user.huisnummer}, {user.plaats}</li>
-                <li>Telefoon: {user.telefoonnummer}</li>
-                <li>Email: {user.email}</li>
-            </ul>
-
-            <h3>Huidige boekingen</h3>
-            {komend.length === 0 ? (
-                <p>Je hebt geen huidige boekingen.</p>
-            ) : (
-                <ul className="profiel-reserveringen">
-                    {komend.map(r => toonReservering(r, true))}
+        <div className="profiel-container">
+            <aside className="profiel-sidebar" aria-labelledby="profiel-title">
+                <h2 id="profiel-title">Mijn profiel</h2>
+                <ul className="profiel-gegevens">
+                    <li>Naam: {user.voornaam} {user.achternaam}</li>
+                    <li>Adres: {user.straat} {user.huisnummer}, {user.plaats}</li>
+                    <li>Telefoon: {user.telefoonnummer}</li>
+                    <li>Email: {user.email}</li>
                 </ul>
-            )}
+            </aside>
 
-            <h3>Boekingsgeschiedenis</h3>
-            {verleden.length === 0 ? (
-                <p>Nog geen eerdere boekingen.</p>
-            ) : (
-                <ul className="profiel-reserveringen">
-                    {verleden.map(r => toonReservering(r, false))}
-                </ul>
-            )}
-        </main>
+            <div className="profiel-content">
+                <section aria-labelledby="huidige-titel">
+                    <h3 id="huidige-titel">Huidige boekingen</h3>
+                    {komend.length === 0 ? (
+                        <p>Je hebt geen huidige boekingen.</p>
+                    ) : (
+                        <ul className="profiel-reserveringen">
+                            {komend.map(r => toonReservering(r, true))}
+                        </ul>
+                    )}
+                </section>
+
+                <section aria-labelledby="historie-titel">
+                    <h3 id="historie-titel">Boekingsgeschiedenis</h3>
+                    {verleden.length === 0 ? (
+                        <p>Nog geen eerdere boekingen.</p>
+                    ) : (
+                        <ul className="profiel-reserveringen">
+                            {verleden.map(r => toonReservering(r, false))}
+                        </ul>
+                    )}
+                </section>
+            </div>
+        </div>
     )
 }
 
