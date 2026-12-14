@@ -4,23 +4,15 @@ import RestaurantBlock from './restaurantBlock';
 import toSlug from '../routing/toSlug';
 import useLang from '../routing/useLang';
 import useUiText from '../routing/useUiText';
-import useRestaurantText from './useRestaurantText';
+import useContentText from '../routing/useContentText';
 import ImageSlider from '../imageSlider';
+import ContentText from '../contentText';
 
-function RestaurantText({ status, value, loadingText, missingText }) {
-    return (
-        <div aria-live="polite">
-            {status === 'loading' && <p className="mb-0">{loadingText}</p>}
-            {status === 'missing' && <p className="mb-0">{missingText}</p>}
-            {status === 'ready' && <p className="mb-0">{value}</p>}
-        </div>
-    );
-}
 
 function RestaurantPage({ onOpenModal }) {
     const { slug } = useParams();
     const lang = useLang();
-    const { status, text } = useRestaurantText(slug.toLowerCase());
+    const { status, text } = useContentText('restaurant', slug.toLowerCase());
 
     const t = useUiText('restaurantPage');
     const tCommon = useUiText('common')
@@ -67,13 +59,13 @@ function RestaurantPage({ onOpenModal }) {
 
                 <div className="col">
                     <RestaurantBlock title={t('about')}>
-                        <RestaurantText status={status} value={text?.text_1} loadingText={tCommon('loading')} missingText={t('missing')}/>
+                        <ContentText status={status} value={text?.text_1} loadingText={tCommon('loading')} missingText={t('missing')}/>
                     </RestaurantBlock>
                 </div>
 
                 <div className="col">
                    <RestaurantBlock title={t('goodToKnow')}>
-                        <RestaurantText status={status} value={text?.text_2} loadingText={tCommon('loading')} missingText={t('missing')}/>
+                        <ContentText status={status} value={text?.text_2} loadingText={tCommon('loading')} missingText={t('missing')}/>
                     </RestaurantBlock>
                 </div>
 

@@ -1,0 +1,135 @@
+:root {
+    --profiel-gap: 24px;
+    --profiel-sidebar-width: 320px;
+    --profiel-max-width: 1200px;
+    --profiel-radius: 8px;
+
+    --profiel-sidebar-bg: var(--m2);
+    --profiel-sidebar-text: var(--white);
+    --profiel-sidebar-divider: var(--m4);
+
+    --profiel-card-bg: var(--white);
+    --profiel-card-text: var(--m1);
+    --profiel-card-border: var(--lg);
+    --profiel-muted-text: var(--dg);
+
+    --profiel-button-bg: var(--m3);
+    --profiel-button-bg-hover: var(--m1);
+    --profiel-button-text: var(--white);
+    --profiel-focus: var(--m4);
+    --profiel-target-size: 44px;
+}
+
+/* Mobile first: one column, everything below each other */
+.profiel-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--profiel-gap);
+    max-width: var(--profiel-max-width);
+    margin: 0 auto;
+    padding: var(--profiel-gap);
+}
+
+/* Desktop: sidebar left, bookings right (768px, media queries cannot use variables) */
+@media (min-width: 768px) {
+    .profiel-container {
+        grid-template-columns: var(--profiel-sidebar-width) minmax(0, 1fr);
+        align-items: start;
+    }
+
+    /* Sidebar stays visible below the header while the bookings scroll */
+    .profiel-sidebar {
+        position: sticky;
+        top: calc(var(--header-placeholder-height) + var(--profiel-gap));
+    }
+}
+
+/* Sidebar */
+.profiel-sidebar {
+    padding: var(--profiel-gap);
+    background-color: var(--profiel-sidebar-bg);
+    color: var(--profiel-sidebar-text);
+    border-radius: var(--profiel-radius);
+}
+
+.profiel-sidebar h2 {
+    margin: 0 0 var(--profiel-gap);
+    font-size: 1.5rem;
+}
+
+.profiel-gegevens {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.profiel-gegevens li {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--profiel-sidebar-divider);
+    /* Long email addresses must wrap instead of overflowing the sidebar */
+    overflow-wrap: anywhere;
+}
+
+.profiel-gegevens li:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+/* Bookings */
+.profiel-content {
+    display: grid;
+    gap: var(--profiel-gap);
+    min-width: 0;
+}
+
+.profiel-content h3 {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+}
+
+.profiel-reserveringen {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.profiel-reserveringen li {
+    padding: 16px;
+    background-color: var(--profiel-card-bg);
+    color: var(--profiel-card-text);
+    border: 1px solid var(--profiel-card-border);
+    border-radius: var(--profiel-radius);
+    line-height: 1.6;
+}
+
+.profiel-reserveringen small {
+    display: block;
+    margin-top: 8px;
+    color: var(--profiel-muted-text);
+}
+
+/* Cancel button: at least 44px high so it is easy to hit (WCAG 2.5.8) */
+.profiel-reserveringen button {
+    min-height: var(--profiel-target-size);
+    margin-top: 8px;
+    padding: 0 20px;
+    background-color: var(--profiel-button-bg);
+    color: var(--profiel-button-text);
+    border: none;
+    border-radius: var(--profiel-radius);
+    cursor: pointer;
+}
+
+.profiel-reserveringen button:hover {
+    background-color: var(--profiel-button-bg-hover);
+}
+
+/* Visible keyboard focus (WCAG 2.4.7) */
+.profiel-reserveringen button:focus-visible {
+    outline: 3px solid var(--profiel-focus);
+    outline-offset: 2px;
+}

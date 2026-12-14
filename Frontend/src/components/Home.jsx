@@ -1,149 +1,112 @@
-import React from "react";
-import "./Home.css";
-
-function Home({ onOpenModal }) {
+import img1 from "./img1.png";
+import img2 from "./img2.png";
+import img3 from "./img3.png";
+function Home() {
   return (
-    <div
-      className="home-container"
-      style={{ background: "#fdf8f2", padding: "40px" }}
-    >
-      <section
-        className="hero-section"
-        style={{ textAlign: "center", marginBottom: "40px" }}
-      >
-        <div className="hero-content">
-          <span
-            style={{
-              background: "#ffeaa7",
-              padding: "5px 12px",
-              borderRadius: "20px",
-              fontWeight: "bold",
-              fontSize: "14px",
-            }}
-          >
-            🏴‍☠️ Geheime Editie: Het Mysterie van de Gouden Tijdreiziger
-          </span>
-          <h1 style={{ marginTop: "15px", fontSize: "2.5rem" }}>
-            Welkom in de Haven van Tijd & Avontuur
-          </h1>
-          <p style={{ maxWidth: "600px", margin: "15px auto", color: "#555" }}>
-            Wist je dat Port of Troy gebouwd is op de grond van een eeuwenoude
-            piraat die zijn horloge kwijt was in de middeleeuwen? Ontdek
-            verborgen attracties, proef de legendarische kapiteinslimonade en
-            plan je volgende expeditie!
-          </p>
-          <div className="hero-buttons" style={{ marginTop: "20px" }}>
-            <button
-              className="btn-primary"
-              onClick={() => onOpenModal && onOpenModal("restaurants")}
-              style={{
-                marginRight: "10px",
-                padding: "10px 20px",
-                cursor: "pointer",
-              }}
-            >
-              Proef de Schat (Restaurants)
-            </button>
-            <button
-              className="btn-secondary"
-              onClick={() => onOpenModal && onOpenModal("reservation")}
-              style={{ padding: "10px 20px", cursor: "pointer" }}
-            >
-              Start Tijdreis (Boek Nu)
-            </button>
+    <>
+      <style>{`
+        .home-container {
+          min-height: 100vh;
+          background: radial-gradient(circle at top, #111b2e 0%, #07090e 100%);
+          color: #f8fafc;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 4rem 1.5rem;
+          text-align: center;
+          font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+          box-sizing: border-box;
+        }
+
+        .home-title {
+          font-size: clamp(2rem, 5vw, 3.5rem);
+          font-weight: 800;
+          margin-bottom: 1rem;
+          letter-spacing: -0.02em;
+          background: linear-gradient(90deg, #ffffff 0%, #60a5fa 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+
+        .home-subtitle {
+          font-size: clamp(1rem, 2vw, 1.25rem);
+          color: #94a3b8;
+          max-width: 600px;
+          line-height: 1.6;
+          margin-bottom: 3.5rem;
+        }
+
+        .gallery {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 2rem;
+          max-width: 1000px;
+          width: 100%;
+        }
+
+        .gallery-card {
+          position: relative;
+          border-radius: 16px;
+          overflow: hidden;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+          background-color: #0f172a;
+        }
+
+        .gallery-card:hover {
+          transform: translateY(-8px) scale(1.02);
+          box-shadow: 0 25px 50px rgba(56, 189, 248, 0.25);
+          border-color: rgba(96, 165, 250, 0.5);
+        }
+
+        .gallery-img {
+          display: block;
+          width: 340px;
+          max-width: 100%;
+          height: 240px;
+          object-fit: cover;
+          transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover .gallery-img {
+          transform: scale(1.06);
+        }
+      `}</style>
+
+      <div className="home-container">
+        <h1 className="home-title">Welcome to the Home Page of Port of Troy</h1>
+        <p className="home-subtitle">
+          Discover the beauty of our port and the exciting activities we offer!
+        </p>
+
+        <div className="gallery">
+          <div className="gallery-card">
+            <img
+              src={img1}
+              alt="Mountain lake reflection"
+              className="gallery-img"
+            />
+          </div>
+          <div className="gallery-card">
+            <img
+              src={img2}
+              alt="Sunbeams in a lush forest"
+              className="gallery-img"
+            />
+          </div>
+          <div className="gallery-card">
+            <img
+              src={img3}
+              alt="Sunbeams in a lush forest"
+              className="gallery-img"
+            />
           </div>
         </div>
-      </section>
-
-      <section
-        className="features-section"
-        style={{ display: "flex", gap: "20px", justifyContent: "center" }}
-      >
-        <div
-          className="feature-card"
-          style={{
-            background: "white",
-            padding: "20px",
-            borderRadius: "8px",
-            flex: "1",
-            boxShadow: "0 4px 6px rgba(0,0,0,0.05)",
-          }}
-        >
-          <h3>🦜 Papegaaienpost</h3>
-          <p>
-            Al onze parkwachters praten uitsluitend in raadsels op dinsdag. Durf
-            jij de uitdaging aan om ze te ontcijferen?
-          </p>
-          <button
-            className="card-link"
-            onClick={() => onOpenModal && onOpenModal("about")}
-            style={{
-              marginTop: "15px",
-              padding: "8px 15px",
-              cursor: "pointer",
-            }}
-          >
-            Lees het Raadsel
-          </button>
-        </div>
-
-        <div
-          className="feature-card"
-          style={{
-            background: "white",
-            padding: "20px",
-            borderRadius: "8px",
-            flex: "1",
-            boxShadow: "0 4px 6px rgba(0,0,0,0.05)",
-          }}
-        >
-          <h3>⚓ De Scheepsbuit</h3>
-          <p>
-            Van krokante ananassnacks tot peperdure kapiteinsmaaltijden. Onze
-            kok gebruikt alleen ingrediënten die eigenhandig zijn opgedoken.
-          </p>
-          <button
-            className="card-link"
-            onClick={() => onOpenModal && onOpenModal("restaurants")}
-            style={{
-              marginTop: "15px",
-              padding: "8px 15px",
-              cursor: "pointer",
-            }}
-          >
-            Bekijk de Menukaart
-          </button>
-        </div>
-
-        <div
-          className="feature-card"
-          style={{
-            background: "white",
-            padding: "20px",
-            borderRadius: "8px",
-            flex: "1",
-            boxShadow: "0 4px 6px rgba(0,0,0,0.05)",
-          }}
-        >
-          <h3>🧭 Kompas van de Kapitein</h3>
-          <p>
-            Log in op je logboek om al je gemaakte keuzes en tickets veilig op
-            te bergen in het ruim van je account.
-          </p>
-          <button
-            className="card-link"
-            onClick={() => onOpenModal && onOpenModal("login")}
-            style={{
-              marginTop: "15px",
-              padding: "8px 15px",
-              cursor: "pointer",
-            }}
-          >
-            Open je Logboek
-          </button>
-        </div>
-      </section>
-    </div>
+      </div>
+    </>
   );
 }
 

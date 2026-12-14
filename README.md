@@ -1,17 +1,25 @@
 # Port-of-Troy
 
+## Frameworks used
+Bootstrap, 
+React (Vite -> ESLint)
+
 ## Commands
 
 ### Frontend
 
-#### Installs
+#### Update
 npm install
 
 #### Start
 npm run dev
 
 ### Backend
+npm start
 
-## Pjiet's notes
+#### Update
+npm install
+
+## Dev notes
 schoolproject folder name mentions
-http://localhost/schoolproject/Port-of-Troy/Backend
+http://localhost/schoolproject/Port-of-Troy/Backend >> http://localhost/Port-of-Troy/Backend

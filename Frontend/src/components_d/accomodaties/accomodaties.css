@@ -1,0 +1,159 @@
+/* Palette (--m1, --lg, ...) comes from App.css. */
+:root {
+    --accommodation-gap: 12px;
+    --accommodation-per-row: 1; /* cards visible at once, raised per breakpoint below */
+    --accommodation-radius: 6px;
+    --accommodation-control-size: 44px; /* comfortable touch target */
+
+}
+
+@media (min-width: 576px) {
+    :root { --accommodation-per-row: 2; }
+}
+
+@media (min-width: 768px) {
+    :root { --accommodation-per-row: 3; }
+}
+
+@media (min-width: 992px) {
+    :root { --accommodation-per-row: 4; }
+}
+
+.accommodation-slider {
+    position: relative; /* anchor for the side arrows */
+}
+
+.accommodation-track {
+    display: flex;
+    gap: var(--accommodation-gap);
+    margin: 0;
+    padding: var(--accommodation-gap);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    background-color: var(--lg);
+    border-radius: var(--accommodation-radius);
+}
+
+.accommodation-track:focus-visible,
+.accommodation-controls button:focus-visible {
+    outline: 3px solid var(--m4);
+    outline-offset: 2px;
+}
+
+.accommodation-card {
+    /* Total width minus the gaps between the cards, divided by the cards per row */
+    flex: 0 0 calc((100% - (var(--accommodation-per-row) - 1) * var(--accommodation-gap)) / var(--accommodation-per-row));
+    scroll-snap-align: start;
+    border-radius: var(--accommodation-radius);
+    background-color: var(--m1);
+    color: var(--lg);
+    overflow: hidden;
+}
+
+.accommodation-link {
+    display: block;
+    margin-top: var(--accommodation-gap);
+    padding: 10px 12px;
+    border: 1px solid var(--lg);
+    border-radius: 4px;
+    background-color: var(--m2);
+    color: var(--white);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.accommodation-link:hover {
+    background-color: var(--m3);
+}
+
+.accommodation-link:focus-visible {
+    outline: 3px solid var(--m4);
+    outline-offset: 2px;
+}
+
+.accommodation-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover; /* crops instead of stretching */
+    background-color: var(--m2); /* shown while the image loads */
+}
+
+.accommodation-body {
+    padding: var(--accommodation-gap);
+}
+
+.accommodation-name {
+    margin: 0 0 4px;
+    color: var(--white);
+    font-size: 1.1rem;
+}
+
+.accommodation-address {
+    margin: 0 0 8px;
+    font-size: 0.875rem;
+}
+
+.accommodation-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    min-width: var(--accommodation-control-size);
+    min-height: var(--accommodation-control-size);
+    border: 1px solid var(--lg);
+    border-radius: 50%;
+    background-color: var(--m1);
+    color: var(--white);
+    cursor: pointer;
+}
+
+.accommodation-arrow.prev { left: 4px; }
+.accommodation-arrow.next { right: 4px; }
+
+.accommodation-arrow:focus-visible {
+    outline: 3px solid var(--m4);
+    outline-offset: 2px;
+}
+
+.accommodation-arrow:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.accommodation-price {
+    margin: 0;
+    color: var(--white);
+    font-weight: 700;
+}
+
+.accommodation-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: var(--accommodation-gap);
+}
+
+.accommodation-controls button {
+    min-width: var(--accommodation-control-size);
+    min-height: var(--accommodation-control-size);
+    border: 1px solid var(--lg);
+    border-radius: 50%;
+    background-color: var(--m1);
+    color: var(--white);
+    cursor: pointer;
+}
+
+.accommodation-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Respect users who asked their system for less motion */
+@media (prefers-reduced-motion: reduce) {
+    .accommodation-track {
+        scroll-behavior: auto;
+    }
+}
