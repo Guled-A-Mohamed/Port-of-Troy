@@ -46,12 +46,12 @@ export default function Navbar({ onOpenModal, user, onLogout }) {
       <ul className="my-grid">
         <li>
           <button onClick={() => navigate(`/${currentLang}/home`)} className="my-button">
-            Home
+            {t("homeButton")}
           </button>
         </li>
         <li>
           <button onClick={() => navigate(`/${currentLang}/boeken`)} className="my-button">
-            Boeken
+            {t("bookButton")}
           </button>
         </li>
         <li>
@@ -63,8 +63,8 @@ export default function Navbar({ onOpenModal, user, onLogout }) {
           </button>
         </li>
         <li>
-          <button onClick={() => onOpenModal("test")} className="my-button">
-            {t("aboutButton")}
+          <button onClick={() => onOpenModal("Contact")} className="my-button">
+            {t("contactButton")}
           </button>
         </li>
 
@@ -82,12 +82,12 @@ export default function Navbar({ onOpenModal, user, onLogout }) {
               <ul className="account-dropdown">
                 <li>
                   <button onClick={gaNaarProfiel} className="dropdown-item">
-                    Profiel
+                    {t("profileButton")}
                   </button>
                 </li>
                 <li>
                   <button onClick={uitloggen} className="dropdown-item">
-                    Uitloggen
+                    {t("logoutButton")}
                   </button>
                 </li>
               </ul>
@@ -96,7 +96,7 @@ export default function Navbar({ onOpenModal, user, onLogout }) {
         ) : (
           <li>
             <button onClick={() => onOpenModal("login")} className="my-button">
-              Login
+              {t("loginButton")}
             </button>
           </li>
         )}

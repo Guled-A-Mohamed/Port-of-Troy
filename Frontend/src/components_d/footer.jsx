@@ -1,26 +1,29 @@
 import './footer.css';
+import useUiText from './routing/useUiText';
 
 function footer({ onOpenModal }) {
+    const t = useUiText("app");
+    
     return(
         <footer className="footer">
             <div className="footer-content">
                 <div className="footer-brand">
                 <h2>Port of Troy</h2>
-                <p>Check-in: 15:00 &bull; Check-out: 10:00</p>
+                <p>{t("footerHours")}</p>
                 </div>
 
                 <div className="footer-links">
                     <button type="button" id="fButton" onClick={() => onOpenModal("Contact")}>
-                        Contact
+                        {t("contactButton")}
                     </button>
                     <button type="button" id="fButton" onClick={() => onOpenModal("ToS")}>
-                        Terms of Service
+                        {t("ToSTitle")}
                     </button>
                 </div>
             </div>
 
             <div className="footer-bottom">
-                <p>&copy; 2026 Port of Troy</p>
+                <p>{t("footerCopyright")}</p>
             </div>
         </footer>
     );
