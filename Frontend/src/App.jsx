@@ -12,8 +12,6 @@ import Navbar from "./components/Navbar";
 import Login from "./components/Login";
 import Signup from "./components/signup";
 import Password from "./components/Password";
-import Profiel from "./components/profiel"
-import Huizen from "./huizen_component"
 
 function App() {
   const [activeModal, setActiveModal] = useState(null);
@@ -24,17 +22,14 @@ function App() {
   const lang = useLang();
   const t = useUiText("app");
 
-  // Keep <html lang="..."> in sync with the URL (screen readers use it, WCAG 3.1.1)
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  // App stays mounted between pages, so close any open modal on navigation
   useEffect(() => {
     setActiveModal(null);
   }, [pathname]);
 
-  // Eén keer bij het laden: wie is er ingelogd?
   useEffect(() => {
     async function checkLogin() {
       try {
@@ -44,9 +39,7 @@ function App() {
           setUser(data.user);
         }
       } catch (err) {
-        // Backend not reachable: treat as logged out
       } finally {
-        // Whatever happened, we now know the login state
         setAuthChecked(true);
       }
     }
@@ -54,7 +47,6 @@ function App() {
   }, []);
 
   const openModal = (modalName) => {
-    console.log("Event: openModal called with:", modalName);
     setActiveModal(modalName);
   };
 
@@ -62,22 +54,31 @@ function App() {
     setActiveModal(null);
   };
 
+  const handleLogin = (u) => {
+    setUser(u);
+    closeModal();
+  };
+
+  const handleLogout = async () => {
+    try {
+      await fetch("/auth/logout", { method: "POST" });
+    } catch (err) {
+    }
+    setUser(null);
+  };
+
   const modalContent = {
-    // Modals from app_backup.jsx
     test: { title: t("aboutTitle"), content: <Test /> },
     restaurants: { title: t("restaurantsTitle"), content: <RestaurantSelection /> },
     menu: { title: t("menuTitle"), content: <p>{t("menuSoon")}</p> },
     reservation: { title: t("reservationTitle"), content: <p>{t("reservationSoon")}</p> },
-
-    // Modals from the current App.jsx
     login: {
       title: "Login",
       content: (
         <Login
           onOpenSignup={() => openModal("signup")}
           onOpenForgotPassword={() => openModal("forgotPassword")}
-          onLogin={(u) => setUser(u)}
-          onLogout={() => setUser(null)}
+          onLogin={handleLogin}
         />
       ),
     },
@@ -98,8 +99,6 @@ function App() {
       <header className="header">
         <Navbar onOpenModal={openModal} user={user} onLogout={handleLogout} />
       </header>
-
-      <UtilityBar start={<span>Port of Troy</span>} end={<LanguageSelector />} />
 
       <AppRoutes onOpenModal={openModal} user={user} authChecked={authChecked} />
 

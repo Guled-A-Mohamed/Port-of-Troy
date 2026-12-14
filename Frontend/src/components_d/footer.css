@@ -54,12 +54,15 @@
   margin: 0;
 }
 
-html, body, #root, main {
-  height: 100%;
+html, body {
   margin: 0;
 }
 
-#root, main {
+#root {
+  min-height: 100vh;
+}
+
+#root > main {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
