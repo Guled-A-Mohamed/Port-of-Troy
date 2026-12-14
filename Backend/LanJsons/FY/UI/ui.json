@@ -12,7 +12,11 @@
         "reservationTitle": "Reservearje",
         "menuSoon": "Menu en bestelle folgje.",
         "reservationSoon": "Reservearje folget.",
-        "parksButton": "Parken"
+        "parksButton": "Parken",
+        "ToSTitle": "Tsjinstbetingsten",
+        "ToSSoon": "De tsjinstbetingsten folgje gau.",
+        "contactTitle": "Kontakt",
+        "contactSoon": "E-post: PortOfTroy@EBVakantieParken.nl • Tillefoan: +31 20 555 0194"
     },
     "routes": {
         "pageNotFound": "Side net fûn"

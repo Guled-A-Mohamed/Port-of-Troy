@@ -12,7 +12,11 @@
         "reservationTitle": "Reservation",
         "menuSoon": "Menu and ordering will follow.",
         "reservationSoon": "Reservations will follow.",
-        "parksButton": "Parks"
+        "parksButton": "Parks",
+        "ToSTitle": "Terms of Service",
+        "ToSSoon": "Terms of service are coming soon.",
+        "contactTitle": "Contact",
+        "contactSoon": "Email: PortOfTroy@EBVakantieParken.nl • Phone: +31 20 555 0194"
     },
     "routes": {
         "pageNotFound": "Page not found"
