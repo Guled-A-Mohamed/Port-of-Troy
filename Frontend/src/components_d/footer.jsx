@@ -1,6 +1,6 @@
 import './footer.css';
 
-function footer() {
+function footer({ onOpenModal }) {
     return(
         <footer className="footer">
             <div className="footer-content">
@@ -10,8 +10,12 @@ function footer() {
                 </div>
 
                 <div className="footer-links">
-                <a href="/contact">Contact</a>
-                <a href="/privacy">Privacy Policy</a>
+                    <button type="button" id="fButton" onClick={() => onOpenModal("Contact")}>
+                        Contact
+                    </button>
+                    <button type="button" id="fButton" onClick={() => onOpenModal("ToS")}>
+                        Terms of Service
+                    </button>
                 </div>
             </div>
 

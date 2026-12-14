@@ -71,3 +71,24 @@ html, body {
 .footer {
   margin-top: auto;
 }
+
+#fButton {
+  color: #d8d8d8;
+  background-color:var(--m3);
+  text-align: center;
+  padding: 8px 10px;
+  text-decoration: none;
+  border: none;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%; 
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+#fButton:hover {
+  background-color: rgba(128, 128, 128, 0.418)
+}

@@ -72,6 +72,8 @@ function App() {
     restaurants: { title: t("restaurantsTitle"), content: <RestaurantSelection /> },
     menu: { title: t("menuTitle"), content: <p>{t("menuSoon")}</p> },
     reservation: { title: t("reservationTitle"), content: <p>{t("reservationSoon")}</p> },
+    ToS: { title: t("ToSTitle"), content: <p>{t("ToSSoon")}</p> },
+    Contact: { title: t("contactTitle"), content: <p>{t("contactSoon")}</p> },
     login: {
       title: "Login",
       content: (
@@ -110,7 +112,7 @@ function App() {
         {currentModal?.content}
       </DModal>
 
-      <Footer />
+      <Footer onOpenModal={openModal}/>
     </main>
   );
 }
