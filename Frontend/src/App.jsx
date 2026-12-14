@@ -6,8 +6,8 @@ import Home from "./components/Home";
 import Login from "./components/Login";
 import Signup from "./components/signup";
 import Password from "./components/Password";
-import Profiel from "./components/profiel"
-import Huizen from "./huizen_component"
+import Profiel from "./components/profiel";
+import Huizen from "./huizen_component";
 
 function App() {
   const [activeModal, setActiveModal] = useState(null);
@@ -18,6 +18,7 @@ function App() {
     setActiveModal(null);
   }, [pathname]);
 
+  // Eén keer bij het laden: wie is er ingelogd?
   useEffect(() => {
     async function checkLogin() {
       try {
@@ -42,6 +43,22 @@ function App() {
     setActiveModal(null);
   };
 
+  // Na succesvol inloggen: gebruiker opslaan en de modal sluiten
+  const handleLogin = (u) => {
+    setUser(u);
+    closeModal();
+  };
+
+  // Uitloggen gebeurt nu vanuit het dropdownmenu in de navbar
+  const handleLogout = async () => {
+    try {
+      await fetch("/auth/logout", { method: "POST" });
+    } catch (err) {
+      // ook als de server niet reageert, lokaal uitloggen
+    }
+    setUser(null);
+  };
+
   const modalContent = {
     login: {
       title: "Login",
@@ -49,8 +66,7 @@ function App() {
         <Login
           onOpenSignup={() => openModal("signup")}
           onOpenForgotPassword={() => openModal("forgotPassword")}
-          onLogin={(u) => setUser(u)}
-          onLogout={() => setUser(null)}
+          onLogin={handleLogin}
         />
       ),
     },
@@ -76,7 +92,7 @@ function App() {
   return (
     <main>
       <header className="header">
-        <Navbar onOpenModal={openModal} user={user} />
+        <Navbar onOpenModal={openModal} user={user} onLogout={handleLogout} />
       </header>
 
       {pagina}

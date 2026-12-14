@@ -1,26 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import "./Login.css";
 
 function Login({ onOpenSignup, onOpenForgotPassword, onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
-  const [user, setUser] = useState(null);
-
-  useEffect(() => {
-    async function checkLogin() {
-      try {
-        const res = await fetch("/auth/me");
-        if (res.ok) {
-          const data = await res.json();
-          setUser(data.user);
-        }
-      } catch (err) {
-        // backend niet bereikbaar: gewoon het formulier tonen
-      }
-    }
-    checkLogin();
-  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -32,7 +16,6 @@ function Login({ onOpenSignup, onOpenForgotPassword, onLogin }) {
       });
       const data = await res.json();
       if (res.ok) {
-        setUser(data.user);
         setMessage("");
         if (onLogin) onLogin(data.user);
       } else {
@@ -42,24 +25,6 @@ function Login({ onOpenSignup, onOpenForgotPassword, onLogin }) {
       setMessage("Kan de server niet bereiken");
     }
   };
-
-  const handleLogout = async () => {
-    await fetch("/auth/logout", { method: "POST" });
-    setUser(null);
-    setEmail("");
-    setPassword("");
-  };
-
-  if (user) {
-    return (
-      <div className="login-container">
-        <h2>Welkom, {user.voornaam}</h2>
-        <button type="button" onClick={handleLogout} className="submit-button">
-          Uitloggen
-        </button>
-      </div>
-    );
-  }
 
   return (
     <div className="login-container">
