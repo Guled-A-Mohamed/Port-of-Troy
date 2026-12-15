@@ -10,7 +10,7 @@
     "contactButton": "Contact",
     "restaurantsButton": "Restaurants",
     "aboutTitle": "Over ons",
-    "restaurantsTitle": "Selecteer een restaurant",
+
     "menuTitle": "Menu & bestellen",
     "reservationTitle": "Reserveren",
     "menuSoon": "Menu en bestellen volgen binnenkort.",
@@ -50,7 +50,8 @@
         "reset": "Wissen",
         "found": "{count} restaurants gevonden",
         "foundOne": "{count} restaurant gevonden",
-        "distanceToPark": "Afstand tot het park:"
+        "distanceToPark": "Afstand tot het park:", 
+        "restaurantsTitle": "Selecteer een restaurant"       
     },
     "parkPage": { "accommodations": "Accommodaties" },
     "accommodations": {

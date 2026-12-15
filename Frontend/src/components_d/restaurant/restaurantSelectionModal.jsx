@@ -45,11 +45,11 @@ function RestaurantSelection({ onSelect }) {
 
     return (
         <section className="restaurant-selection">
-            <h2>Selecteer een restaurant</h2>
+            <h2>{t('restaurantsTitle')}</h2>
 
             <form className="search-options" onSubmit={handleSubmit} onReset={handleReset}>
                 <div className="search-field">
-                    <label htmlFor="parkSelector">Vacation park</label>
+                    <label htmlFor="parkSelector">{t('parkLabel')}</label>
                     {/* datalist = native autocomplete suggestions, the user can still type freely */}
                     <input
                         type="search"
@@ -67,7 +67,7 @@ function RestaurantSelection({ onSelect }) {
                 </div>
 
                 <div className="search-field">
-                    <label htmlFor="searchRadius">Distance to park</label>
+                    <label htmlFor="searchRadius">{t('distanceLabel')}</label>
                     <select id="searchRadius" name="radius" defaultValue="">
                         <option value="">{t('anyDistance')}</option>
                         <option value="0">{t('onPark')}</option>

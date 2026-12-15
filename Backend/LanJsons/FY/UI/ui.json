@@ -10,7 +10,7 @@
     "contactButton": "Kontakt",
     "restaurantsButton": "Restaurants",
     "aboutTitle": "Oer ús",
-    "restaurantsTitle": "Kies in restaurant",
+
     "menuTitle": "Menu & bestelle",
     "reservationTitle": "Reservearje",
     "menuSoon": "Menu en bestelle folgje.",
@@ -50,6 +50,7 @@
         "reset": "Wiskje",
         "found": "{count} restaurants fûn",
         "foundOne": "{count} restaurant fûn",
-        "distanceToPark": "Ôfstân ta it park:"
+        "distanceToPark": "Ôfstân ta it park:",
+        "restaurantsTitle": "Kies in restaurant"
     }
 }
