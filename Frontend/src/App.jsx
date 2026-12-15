@@ -12,6 +12,8 @@ import Navbar from "./components/Navbar";
 import Login from "./components/Login";
 import Signup from "./components/signup";
 import Password from "./components/Password";
+import UtilityBar from "./components_d/utilityBar";
+import LanguageSelector from "../../LanguageSelector"
 
 function App() {
   const [activeModal, setActiveModal] = useState(null);
@@ -101,6 +103,8 @@ function App() {
       <header className="header">
         <Navbar onOpenModal={openModal} user={user} onLogout={handleLogout} />
       </header>
+
+      <UtilityBar start={<span>Port of Troy</span>} end={<LanguageSelector />} />
 
       <AppRoutes onOpenModal={openModal} user={user} authChecked={authChecked} />
 
