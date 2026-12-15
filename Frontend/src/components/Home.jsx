@@ -1,40 +1,42 @@
 import img1 from "./img1.png";
 import img2 from "./img2.png";
 import img3 from "./img3.png";
-function Home() {
+
+function Home()
+{
   return (
     <>
       <style>{`
         .home-container {
           min-height: 100vh;
-          background: radial-gradient(circle at top, #111b2e 0%, #07090e 100%);
-          color: #f8fafc;
+          background: #ffffff;
+          color: #0f172a;
           display: flex;
           flex-direction: column;
           align-items: center;
-          justify-content: center;
-          padding: 4rem 1.5rem;
+          justify-content: flex-start;
+          padding: 2.5rem 1.5rem 4rem;
           text-align: center;
-          font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+          font-family: var(--font-main, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif);
           box-sizing: border-box;
         }
 
         .home-title {
-          font-size: clamp(2rem, 5vw, 3.5rem);
+          font-size: clamp(1.75rem, 5vw, 3.5rem);
           font-weight: 800;
+          margin-top: 0;
           margin-bottom: 1rem;
           letter-spacing: -0.02em;
-          background: linear-gradient(90deg, #ffffff 0%, #60a5fa 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
+          line-height: 1.2;
+          color: #0f172a;
         }
 
         .home-subtitle {
           font-size: clamp(1rem, 2vw, 1.25rem);
-          color: #94a3b8;
+          color: #475569;
           max-width: 600px;
           line-height: 1.6;
-          margin-bottom: 3.5rem;
+          margin-bottom: 3rem;
         }
 
         .gallery {
@@ -42,7 +44,7 @@ function Home() {
           flex-wrap: wrap;
           justify-content: center;
           gap: 2rem;
-          max-width: 1000px;
+          max-width: 1120px;
           width: 100%;
         }
 
@@ -50,16 +52,17 @@ function Home() {
           position: relative;
           border-radius: 16px;
           overflow: hidden;
-          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+          border: 1px solid #e2e8f0;
           transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-          background-color: #0f172a;
+          background-color: #f8fafc;
+          max-width: 100%;
         }
 
         .gallery-card:hover {
           transform: translateY(-8px) scale(1.02);
-          box-shadow: 0 25px 50px rgba(56, 189, 248, 0.25);
-          border-color: rgba(96, 165, 250, 0.5);
+          box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+          border-color: #94a3b8;
         }
 
         .gallery-img {
@@ -100,7 +103,7 @@ function Home() {
           <div className="gallery-card">
             <img
               src={img3}
-              alt="Sunbeams in a lush forest"
+              alt="Port of Troy view"
               className="gallery-img"
             />
           </div>
